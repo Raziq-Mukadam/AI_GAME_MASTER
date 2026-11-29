@@ -150,7 +150,7 @@ Open your browser at **[http://localhost:8000](http://localhost:8000)**.
 
 ## 7. How to Test
 
-Run the complete 40-test suite verifying movement, locked doors, inventory, health caps, shop transactions, NPC dialogues, multi-action commands, ambiguity resolution, and API endpoints:
+Run the complete 46-test suite verifying movement, locked doors, inventory, health caps, shop transactions, NPC dialogues, multi-action commands, ambiguity resolution, narrator grounding, room descriptions variety, room artworks validity, and API endpoints:
 
 ### Using Makefile:
 ```bash
