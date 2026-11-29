@@ -156,6 +156,12 @@ def execute_action(state: GameState, action: GameAction) -> dict:
     # 1. LOOK
     if action.action == "look":
         room = rooms[state.current_room]
+        variations = room.get("look_variations")
+        if variations:
+            desc = variations[state.turn_count % len(variations)]
+        else:
+            desc = room["description"]
+
         visible_items = [
             world["items"][item_id]["name"]
             for item_id, location in state.item_locations.items()
@@ -167,11 +173,14 @@ def execute_action(state: GameState, action: GameAction) -> dict:
         state.turn_count += 1
         return {
             "success": True,
-            "message": room["description"],
+            "message": desc,
             "room": room["name"],
             "exits": room.get("exits", {}),
             "items": visible_items,
             "npc": npc_name,
+            "sound": room.get("sound", ""),
+            "lighting": room.get("lighting", ""),
+            "atmosphere": room.get("atmosphere", ""),
         }
 
     # 2. INVENTORY

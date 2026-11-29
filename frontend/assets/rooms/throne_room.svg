@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="palaceWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141724"/>
+      <stop offset="100%" stop-color="#241e2e"/>
+    </linearGradient>
+    <linearGradient id="goldGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="royalRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <radialGradient id="divineLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd700" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#f59e0b" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="godRay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Grand Palace Hall Background -->
+  <rect width="800" height="400" fill="url(#palaceWall)"/>
+
+  <!-- High Gothic Vaulted Ribbed Arches -->
+  <path d="M 0,0 Q 200,80 400,20 Q 600,80 800,0" stroke="#475569" stroke-width="6" fill="none"/>
+  <path d="M 150,0 Q 400,100 650,0" stroke="#475569" stroke-width="4" fill="none"/>
+
+  <!-- Majestic Stained-Glass Rose Window (Center High) -->
+  <circle cx="400" cy="80" r="45" fill="#1e1b4b" stroke="#f59e0b" stroke-width="4"/>
+  <circle cx="400" cy="80" r="32" fill="#0284c7" opacity="0.7"/>
+  <circle cx="400" cy="80" r="18" fill="#e11d48" opacity="0.7"/>
+  <circle cx="400" cy="80" r="8" fill="#ffd700"/>
+
+  <!-- Volumetric God Rays casting onto Throne -->
+  <polygon points="380,80 180,400 360,400 410,85" fill="url(#godRay)"/>
+  <polygon points="410,85 450,400 620,400 430,80" fill="url(#godRay)"/>
+
+  <!-- Flanking Marble Pillars with Gold Corinthian Capitals -->
+  <!-- Left Pillar -->
+  <rect x="120" y="40" width="40" height="360" fill="#e2e8f0"/>
+  <rect x="125" y="40" width="8" height="360" fill="#f8fafc" opacity="0.6"/>
+  <polygon points="110,40 170,40 160,65 120,65" fill="url(#goldGradient)"/>
+  <rect x="110" y="370" width="60" height="30" fill="#94a3b8"/>
+  <!-- Royal Tapestry on Left Wall -->
+  <rect x="30" y="80" width="60" height="220" fill="url(#royalRed)" stroke="#f59e0b" stroke-width="3"/>
+  <polygon points="30,300 60,325 90,300" fill="url(#royalRed)"/>
+  <circle cx="60" cy="150" r="12" fill="url(#goldGradient)"/>
+
+  <!-- Right Pillar -->
+  <rect x="640" y="40" width="40" height="360" fill="#e2e8f0"/>
+  <rect x="645" y="40" width="8" height="360" fill="#f8fafc" opacity="0.6"/>
+  <polygon points="630,40 690,40 680,65 640,65" fill="url(#goldGradient)"/>
+  <rect x="630" y="370" width="60" height="30" fill="#94a3b8"/>
+  <!-- Royal Tapestry on Right Wall -->
+  <rect x="710" y="80" width="60" height="220" fill="url(#royalRed)" stroke="#f59e0b" stroke-width="3"/>
+  <polygon points="710,300 740,325 770,300" fill="url(#royalRed)"/>
+  <circle cx="740" cy="150" r="12" fill="url(#goldGradient)"/>
+
+  <!-- Marble Dais Steps (Tiered Platform) -->
+  <polygon points="200,380 600,380 630,400 170,400" fill="#cbd5e1"/>
+  <polygon points="230,350 570,350 590,380 210,380" fill="#e2e8f0"/>
+  <polygon points="260,320 540,320 560,350 240,350" fill="#f1f5f9"/>
+
+  <!-- Royal Crimson Carpet Leading to Throne -->
+  <polygon points="340,320 460,320 490,400 310,400" fill="url(#royalRed)" stroke="#f59e0b" stroke-width="2"/>
+
+  <!-- THE GILDED HIGH THRONE -->
+  <g>
+    <!-- Throne Backrest (High Ornate Gold) -->
+    <path d="M 360,320 L 360,190 Q 400,140 440,190 L 440,320 Z" fill="url(#goldGradient)" stroke="#78350f" stroke-width="3"/>
+    <!-- Velvet Inset -->
+    <path d="M 372,310 L 372,210 Q 400,165 428,210 L 428,310 Z" fill="#7f1d1d"/>
+    <!-- Throne Armrests -->
+    <rect x="345" y="270" width="20" height="50" rx="3" fill="url(#goldGradient)"/>
+    <rect x="435" y="270" width="20" height="50" rx="3" fill="url(#goldGradient)"/>
+    <circle cx="355" cy="270" r="8" fill="#ffd700"/>
+    <circle cx="445" cy="270" r="8" fill="#ffd700"/>
+    <!-- Throne Seat Cushion -->
+    <rect x="360" y="300" width="80" height="20" rx="2" fill="#991b1b"/>
+  </g>
+
+  <!-- THE GOLDEN CROWN (Resting Radiantly upon the Throne) -->
+  <g>
+    <!-- Crown Divine Aura -->
+    <circle cx="400" cy="265" r="45" fill="url(#divineLight)"/>
+    <!-- Crown Body -->
+    <polygon points="382,275 382,255 390,265 400,248 410,265 418,255 418,275" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+    <!-- Sapphire Jewels on Points -->
+    <circle cx="382" cy="254" r="3" fill="#38bdf8"/>
+    <circle cx="400" cy="247" r="4" fill="#0284c7"/>
+    <circle cx="418" cy="254" r="3" fill="#38bdf8"/>
+    <!-- Crown Base Band -->
+    <rect x="380" y="272" width="40" height="5" rx="1" fill="#eab308"/>
+    <circle cx="390" cy="274" r="1.5" fill="#ef4444"/>
+    <circle cx="400" cy="274" r="2" fill="#3b82f6"/>
+    <circle cx="410" cy="274" r="1.5" fill="#ef4444"/>
+  </g>
+
+  <rect width="800" height="400" fill="none" stroke="#3b2b46" stroke-width="4"/>
+</svg>

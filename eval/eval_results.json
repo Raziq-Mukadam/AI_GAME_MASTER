@@ -1,8 +1,8 @@
 {
-  "evaluation_timestamp": "2026-11-29T12:02:55Z",
+  "evaluation_timestamp": "2026-11-29T12:43:33Z",
   "model_evaluated": "qwen3:4b",
   "mock_mode": true,
-  "elapsed_seconds": 0.658,
+  "elapsed_seconds": 1.354,
   "total_sessions": 4,
   "total_commands_evaluated": 47,
   "metrics": {

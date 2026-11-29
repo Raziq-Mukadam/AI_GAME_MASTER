@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hallWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e1322"/>
+      <stop offset="100%" stop-color="#182035"/>
+    </linearGradient>
+    <linearGradient id="sunbeam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="candleAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="#f59e0b" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="runeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Hall Background -->
+  <rect width="800" height="400" fill="url(#hallWall)"/>
+
+  <!-- High Gothic Arched Ceiling Vaults -->
+  <path d="M 0,0 Q 200,120 400,30 Q 600,120 800,0 L 800,400 L 0,400 Z" fill="#111728" opacity="0.8"/>
+  <path d="M 200,0 Q 400,90 600,0" stroke="#334155" stroke-width="6" fill="none"/>
+  <path d="M 100,0 Q 400,140 700,0" stroke="#334155" stroke-width="4" fill="none"/>
+
+  <!-- Grand Arched Rose / Clerestory Window (Center Back) -->
+  <path d="M 320,180 L 320,100 Q 400,20 480,100 L 480,180 Z" fill="#1e293b" stroke="#475569" stroke-width="5"/>
+  <!-- Stained Glass Segments -->
+  <path d="M 330,175 L 330,105 Q 400,40 470,105 L 470,175 Z" fill="#0284c7" opacity="0.6"/>
+  <circle cx="400" cy="95" r="28" fill="#d97706" opacity="0.7"/>
+  <!-- Window tracery -->
+  <line x1="400" y1="40" x2="400" y2="180" stroke="#334155" stroke-width="3"/>
+  <line x1="320" y1="120" x2="480" y2="120" stroke="#334155" stroke-width="3"/>
+
+  <!-- Volumetric Sunbeams streaming through window -->
+  <polygon points="350,70 120,400 320,400 420,90" fill="url(#sunbeam)"/>
+  <polygon points="420,70 380,400 580,400 460,90" fill="url(#sunbeam)"/>
+
+  <!-- Towering Bookshelves (Left Wall) -->
+  <g>
+    <rect x="20" y="40" width="160" height="360" fill="#291a10" stroke="#170f09" stroke-width="3"/>
+    <!-- Shelves & Colorful Tomes -->
+    <rect x="20" y="100" width="160" height="10" fill="#3d2618"/>
+    <rect x="20" y="160" width="160" height="10" fill="#3d2618"/>
+    <rect x="20" y="220" width="160" height="10" fill="#3d2618"/>
+    <rect x="20" y="280" width="160" height="10" fill="#3d2618"/>
+    <rect x="20" y="340" width="160" height="10" fill="#3d2618"/>
+
+    <!-- Row of books -->
+    <rect x="35" y="70" width="12" height="30" fill="#dc2626"/>
+    <rect x="50" y="65" width="15" height="35" fill="#2563eb"/>
+    <rect x="68" y="72" width="10" height="28" fill="#ca8a04"/>
+    <rect x="80" y="68" width="14" height="32" fill="#16a34a"/>
+    <rect x="97" y="65" width="16" height="35" fill="#7c3aed"/>
+    <rect x="115" y="70" width="12" height="30" fill="#9333ea"/>
+    <rect x="130" y="66" width="18" height="34" fill="#b91c1c"/>
+
+    <!-- Shelf 2 books -->
+    <rect x="35" y="125" width="16" height="35" fill="#0369a1"/>
+    <rect x="54" y="130" width="12" height="30" fill="#b45309"/>
+    <rect x="68" y="123" width="15" height="37" fill="#15803d"/>
+    <rect x="85" y="128" width="14" height="32" fill="#be123c"/>
+    <rect x="101" y="125" width="18" height="35" fill="#4338ca"/>
+    <rect x="122" y="132" width="12" height="28" fill="#a16207"/>
+  </g>
+
+  <!-- Towering Bookshelves (Right Wall) -->
+  <g>
+    <rect x="620" y="40" width="160" height="360" fill="#291a10" stroke="#170f09" stroke-width="3"/>
+    <rect x="620" y="100" width="160" height="10" fill="#3d2618"/>
+    <rect x="620" y="160" width="160" height="10" fill="#3d2618"/>
+    <rect x="620" y="220" width="160" height="10" fill="#3d2618"/>
+    <rect x="620" y="280" width="160" height="10" fill="#3d2618"/>
+    <rect x="620" y="340" width="160" height="10" fill="#3d2618"/>
+
+    <rect x="635" y="68" width="14" height="32" fill="#15803d"/>
+    <rect x="651" y="65" width="16" height="35" fill="#b91c1c"/>
+    <rect x="670" y="72" width="10" height="28" fill="#ca8a04"/>
+    <rect x="682" y="67" width="15" height="33" fill="#2563eb"/>
+    <rect x="700" y="64" width="18" height="36" fill="#7c3aed"/>
+
+    <rect x="635" y="128" width="15" height="32" fill="#4338ca"/>
+    <rect x="652" y="124" width="18" height="36" fill="#0369a1"/>
+    <rect x="672" y="130" width="12" height="30" fill="#b45309"/>
+    <rect x="686" y="125" width="16" height="35" fill="#15803d"/>
+  </g>
+
+  <!-- Northern Runic Doorway (Leading down to sanctuary) -->
+  <path d="M 350,290 L 350,200 Q 400,165 450,200 L 450,290 Z" fill="#0f172a" stroke="#64748b" stroke-width="4"/>
+  <!-- Glowing Celestial Runes on door arch -->
+  <path d="M 370,190 Q 400,175 430,190" stroke="#c084fc" stroke-width="3" fill="none" stroke-dasharray="6,4"/>
+  <circle cx="400" cy="185" r="30" fill="url(#runeGlow)" opacity="0.7"/>
+
+  <!-- Master Eldrin's Reading Lectern / Desk in Foreground -->
+  <g>
+    <!-- Stone Flag Floor -->
+    <path d="M 0,330 L 800,330 L 800,400 L 0,400 Z" fill="#171e2e"/>
+    <!-- Lectern Stand -->
+    <rect x="390" y="290" width="20" height="80" fill="#3f2719"/>
+    <polygon points="340,290 460,290 440,260 360,260" fill="#523321"/>
+    <!-- Open Ancient Tome on Lectern -->
+    <polygon points="365,260 400,265 400,248 368,245" fill="#fef3c7"/>
+    <polygon points="400,265 435,260 432,245 400,248" fill="#fef3c7"/>
+    <!-- Brass Candlestick & Glowing Flame -->
+    <rect x="350" y="265" width="6" height="15" fill="#f59e0b"/>
+    <circle cx="353" cy="260" r="4" fill="#fef08a"/>
+    <circle cx="353" cy="260" r="35" fill="url(#candleAura)"/>
+  </g>
+
+  <rect width="800" height="400" fill="none" stroke="#2a3348" stroke-width="4"/>
+</svg>

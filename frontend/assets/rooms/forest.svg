@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="forestSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050a14"/>
+      <stop offset="70%" stop-color="#0f1929"/>
+      <stop offset="100%" stop-color="#14243b"/>
+    </linearGradient>
+    <radialGradient id="moonAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.8"/>
+      <stop offset="30%" stop-color="#3b82f6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mistGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="400" fill="url(#forestSky)"/>
+
+  <!-- Moon & Ethereal Glow -->
+  <circle cx="480" cy="90" r="120" fill="url(#moonAura)"/>
+  <circle cx="480" cy="90" r="32" fill="#eff6ff"/>
+
+  <!-- Back Layer Tree Silhouettes -->
+  <g fill="#0b1322" opacity="0.6">
+    <polygon points="120,400 135,100 150,400"/>
+    <polygon points="230,400 242,120 255,400"/>
+    <polygon points="360,400 375,90 390,400"/>
+    <polygon points="580,400 592,110 605,400"/>
+    <polygon points="690,400 705,80 720,400"/>
+  </g>
+
+  <!-- Midground Pine Trees & Twisted Branches -->
+  <g fill="#070c17" opacity="0.85">
+    <!-- Tree 1 -->
+    <path d="M 60,400 Q 80,260 70,80 Q 95,240 100,400 Z"/>
+    <path d="M 75,200 Q 140,160 170,180 Q 120,205 75,215 Z"/>
+    <path d="M 70,250 Q 10,210 -20,230 Q 30,255 70,265 Z"/>
+
+    <!-- Tree 2 -->
+    <path d="M 280,400 Q 300,240 290,60 Q 320,220 330,400 Z"/>
+    <path d="M 295,160 Q 370,120 410,140 Q 350,170 295,180 Z"/>
+    <path d="M 290,220 Q 220,180 180,200 Q 240,225 290,235 Z"/>
+
+    <!-- Tree 3 -->
+    <path d="M 640,400 Q 620,220 630,50 Q 660,200 680,400 Z"/>
+    <path d="M 630,150 Q 560,110 520,130 Q 580,160 630,170 Z"/>
+    <path d="M 645,210 Q 720,170 760,190 Q 700,220 645,230 Z"/>
+  </g>
+
+  <!-- Rolling Misty Fog -->
+  <ellipse cx="400" cy="300" rx="420" ry="80" fill="url(#mistGrad)"/>
+  <ellipse cx="320" cy="340" rx="360" ry="60" fill="url(#mistGrad)"/>
+
+  <!-- Foreground Dark Silhouettes & Brambles -->
+  <path d="M 0,330 Q 180,310 380,340 T 800,320 L 800,400 L 0,400 Z" fill="#04070e"/>
+
+  <!-- Path Cutting Through Forest -->
+  <path d="M 440,400 Q 420,350 435,320 T 450,280" stroke="#1f2937" stroke-width="40" fill="none" opacity="0.6"/>
+
+  <!-- Foreground Massive Twisted Oak (Left Edge) -->
+  <path d="M -30,400 Q 10,240 0,0 Q 60,180 40,400 Z" fill="#020408"/>
+  <path d="M 10,180 Q 90,120 120,140 Q 60,170 10,195 Z" fill="#020408"/>
+
+  <!-- Foreground Twisted Tree (Right Edge) -->
+  <path d="M 830,400 Q 790,220 800,0 Q 750,160 760,400 Z" fill="#020408"/>
+  <path d="M 780,160 Q 700,100 660,120 Q 730,150 780,175 Z" fill="#020408"/>
+
+  <!-- Brambles & Thorns -->
+  <path d="M 140,360 Q 180,320 220,355 Q 260,330 300,365" stroke="#0f172a" stroke-width="4" fill="none"/>
+  <path d="M 520,365 Q 560,325 600,360 Q 640,335 680,370" stroke="#0f172a" stroke-width="4" fill="none"/>
+
+  <!-- Eerie Fireflies / Will-o'-Wisps -->
+  <circle cx="210" cy="270" r="3" fill="#86efac" opacity="0.8"/>
+  <circle cx="390" cy="250" r="2.5" fill="#93c5fd" opacity="0.7"/>
+  <circle cx="560" cy="280" r="3.5" fill="#86efac" opacity="0.9"/>
+  <circle cx="330" cy="320" r="2" fill="#fde047" opacity="0.6"/>
+
+  <rect width="800" height="400" fill="none" stroke="#1e293b" stroke-width="4"/>
+</svg>

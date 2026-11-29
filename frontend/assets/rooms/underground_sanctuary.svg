@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sanctuaryCave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#040d1a"/>
+      <stop offset="60%" stop-color="#071b2e"/>
+      <stop offset="100%" stop-color="#0b2a42"/>
+    </linearGradient>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.8"/>
+      <stop offset="60%" stop-color="#0891b2" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#164e63" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="altarAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a5f3fc" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="#06b6d4" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#0e7490" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#083344" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mossGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#059669" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#065f46" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Deep Sacred Cavern Background -->
+  <rect width="800" height="400" fill="url(#sanctuaryCave)"/>
+
+  <!-- Bioluminescent Stalactites from Cavern Ceiling -->
+  <g fill="#0c233c">
+    <polygon points="40,0 70,110 95,0"/>
+    <polygon points="180,0 205,80 230,0"/>
+    <polygon points="310,0 330,130 355,0"/>
+    <polygon points="450,0 475,95 500,0"/>
+    <polygon points="580,0 600,120 625,0"/>
+    <polygon points="700,0 725,85 750,0"/>
+  </g>
+
+  <!-- Glowing Cyan & Emerald Bioluminescent Moss Clusters -->
+  <circle cx="70" cy="115" r="18" fill="url(#mossGlow)"/>
+  <circle cx="70" cy="115" r="4" fill="#6ee7b7"/>
+
+  <circle cx="330" cy="135" r="22" fill="url(#mossGlow)"/>
+  <circle cx="330" cy="135" r="5" fill="#a7f3d0"/>
+
+  <circle cx="600" cy="125" r="20" fill="url(#mossGlow)"/>
+  <circle cx="600" cy="125" r="4" fill="#6ee7b7"/>
+
+  <!-- Subterranean Cascading Waterfalls (Center-Back) -->
+  <g stroke="#38bdf8" opacity="0.6">
+    <path d="M 385,80 L 385,260 M 392,90 L 392,260 M 400,75 L 400,260 M 408,85 L 408,260 M 415,80 L 415,260" stroke-width="2" stroke-dasharray="8,4"/>
+  </g>
+  <!-- Waterfall Splash Mist at Pool Surface -->
+  <ellipse cx="400" cy="265" rx="55" ry="12" fill="#bae6fd" opacity="0.5"/>
+
+  <!-- Luminous Sacred Spring Pool -->
+  <ellipse cx="400" cy="330" rx="340" ry="85" fill="url(#waterGrad)"/>
+  <!-- Water ripples -->
+  <ellipse cx="400" cy="330" rx="270" ry="60" stroke="#7dd3fc" stroke-width="2" fill="none" opacity="0.4"/>
+  <ellipse cx="400" cy="330" rx="180" ry="38" stroke="#a5f3fc" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+  <!-- Stepping Stones in the Pool -->
+  <ellipse cx="230" cy="345" rx="30" ry="14" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <ellipse cx="570" cy="345" rx="30" ry="14" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Central Ancient Stone Altar Island -->
+  <ellipse cx="400" cy="285" rx="110" ry="30" fill="#0f172a"/>
+  <polygon points="320,285 480,285 460,225 340,225" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+  <!-- Altar Top Slab -->
+  <polygon points="310,225 490,225 465,205 335,205" fill="#334155" stroke="#475569" stroke-width="3"/>
+
+  <!-- Glowing Celestial Runes on Altar Face -->
+  <g stroke="#38bdf8" stroke-width="2" fill="none">
+    <circle cx="400" cy="255" r="14"/>
+    <line x1="390" y1="255" x2="410" y2="255"/>
+    <line x1="400" y1="245" x2="400" y2="265"/>
+    <path d="M 360,250 L 370,260 L 360,270"/>
+    <path d="M 440,250 L 430,260 L 440,270"/>
+  </g>
+
+  <!-- Sacred Altar Divine Radial Aura -->
+  <circle cx="400" cy="215" r="140" fill="url(#altarAura)"/>
+
+  <!-- Sacred Relic Floating over Altar (Sacred Amulet & Elixir) -->
+  <ellipse cx="400" cy="190" rx="8" ry="12" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="400" cy="190" r="4" fill="#38bdf8"/>
+
+  <!-- Luminescent Spores / Drifting Sparkles in Air -->
+  <circle cx="160" cy="220" r="2.5" fill="#67e8f9" opacity="0.8"/>
+  <circle cx="280" cy="180" r="3" fill="#a7f3d0" opacity="0.8"/>
+  <circle cx="510" cy="170" r="2" fill="#67e8f9" opacity="0.7"/>
+  <circle cx="640" cy="230" r="3.5" fill="#6ee7b7" opacity="0.9"/>
+  <circle cx="440" cy="140" r="2" fill="#fef08a" opacity="0.7"/>
+
+  <!-- Foreground Cavern Banks -->
+  <path d="M 0,350 Q 150,330 200,400 L 0,400 Z" fill="#061220"/>
+  <path d="M 800,350 Q 650,330 600,400 L 800,400 Z" fill="#061220"/>
+
+  <rect width="800" height="400" fill="none" stroke="#102e4c" stroke-width="4"/>
+</svg>

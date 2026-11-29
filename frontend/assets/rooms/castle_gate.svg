@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="stormSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="50%" stop-color="#141c2b"/>
+      <stop offset="100%" stop-color="#212a3d"/>
+    </linearGradient>
+    <linearGradient id="stoneWall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1b2333"/>
+      <stop offset="50%" stop-color="#2a354c"/>
+      <stop offset="100%" stop-color="#182030"/>
+    </linearGradient>
+    <radialGradient id="torchGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#ea580c" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#9a3412" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Stormy Sky -->
+  <rect width="800" height="400" fill="url(#stormSky)"/>
+
+  <!-- Distant Citadel Silhouette & Spire Towers -->
+  <polygon points="360,180 380,40 400,180" fill="#0f1522"/>
+  <polygon points="260,200 280,70 300,200" fill="#0c111c"/>
+  <polygon points="500,200 520,70 540,200" fill="#0c111c"/>
+
+  <!-- Dramatic Storm Clouds -->
+  <path d="M 0,80 Q 200,40 400,70 T 800,50 L 800,180 L 0,180 Z" fill="#111827" opacity="0.5"/>
+
+  <!-- Left Great Bastion Tower -->
+  <rect x="80" y="80" width="180" height="320" fill="url(#stoneWall)" stroke="#0f172a" stroke-width="4"/>
+  <!-- Battlements / Crenellations -->
+  <rect x="70" y="50" width="40" height="35" fill="#2a354c"/>
+  <rect x="130" y="50" width="40" height="35" fill="#2a354c"/>
+  <rect x="190" y="50" width="40" height="35" fill="#2a354c"/>
+  <!-- Arrow slit windows -->
+  <rect x="160" y="140" width="10" height="45" rx="3" fill="#090d16"/>
+  <rect x="160" y="220" width="10" height="45" rx="3" fill="#090d16"/>
+
+  <!-- Right Great Bastion Tower -->
+  <rect x="540" y="80" width="180" height="320" fill="url(#stoneWall)" stroke="#0f172a" stroke-width="4"/>
+  <!-- Battlements -->
+  <rect x="530" y="50" width="40" height="35" fill="#2a354c"/>
+  <rect x="590" y="50" width="40" height="35" fill="#2a354c"/>
+  <rect x="650" y="50" width="40" height="35" fill="#2a354c"/>
+  <!-- Arrow slits -->
+  <rect x="625" y="140" width="10" height="45" rx="3" fill="#090d16"/>
+  <rect x="625" y="220" width="10" height="45" rx="3" fill="#090d16"/>
+
+  <!-- Central Great Archway (Castle Gate) -->
+  <path d="M 260,400 L 260,220 Q 400,120 540,220 L 540,400 Z" fill="#080c14" stroke="#334155" stroke-width="6"/>
+
+  <!-- Heavy Wrought-Iron Portcullis Grate -->
+  <g stroke="#475569" stroke-width="5">
+    <!-- Vertical Spiked Bars -->
+    <line x1="290" y1="200" x2="290" y2="390"/>
+    <line x1="320" y1="180" x2="320" y2="390"/>
+    <line x1="350" y1="165" x2="350" y2="390"/>
+    <line x1="380" y1="155" x2="380" y2="390"/>
+    <line x1="410" y1="155" x2="410" y2="390"/>
+    <line x1="440" y1="165" x2="440" y2="390"/>
+    <line x1="470" y1="180" x2="470" y2="390"/>
+    <line x1="500" y1="200" x2="500" y2="390"/>
+    <!-- Horizontal Crossbars & Chains -->
+    <line x1="265" y1="230" x2="535" y2="230"/>
+    <line x1="265" y1="290" x2="535" y2="290"/>
+    <line x1="265" y1="350" x2="535" y2="350"/>
+  </g>
+
+  <!-- Heavy Iron Padlock & Rusted Chain -->
+  <rect x="385" y="275" width="30" height="30" rx="4" fill="#78350f" stroke="#b45309" stroke-width="3"/>
+  <path d="M 393,275 Q 400,260 407,275" stroke="#94a3b8" stroke-width="4" fill="none"/>
+
+  <!-- Left Weathered Stone Knight Statue Vigil -->
+  <g fill="#1e293b" stroke="#0f172a" stroke-width="2">
+    <!-- Pedestal -->
+    <rect x="35" y="270" width="35" height="130"/>
+    <!-- Statue Form -->
+    <path d="M 40,270 L 45,210 L 52,185 L 60,210 L 65,270 Z"/>
+    <circle cx="52" cy="175" r="9"/>
+    <!-- Stone Greatsword in Ground -->
+    <line x1="52" y1="190" x2="52" y2="280" stroke="#475569" stroke-width="4"/>
+  </g>
+
+  <!-- Right Weathered Stone Knight Statue Vigil -->
+  <g fill="#1e293b" stroke="#0f172a" stroke-width="2">
+    <rect x="730" y="270" width="35" height="130"/>
+    <path d="M 735,270 L 740,210 L 747,185 L 755,210 L 760,270 Z"/>
+    <circle cx="747" cy="175" r="9"/>
+    <line x1="747" y1="190" x2="747" y2="280" stroke="#475569" stroke-width="4"/>
+  </g>
+
+  <!-- Sconced Torches on Gate Pillars -->
+  <!-- Left Torch -->
+  <path d="M 245,240 L 255,240 L 258,260 L 242,260 Z" fill="#334155"/>
+  <circle cx="250" cy="235" r="10" fill="#f59e0b"/>
+  <circle cx="250" cy="235" r="50" fill="url(#torchGlow)"/>
+
+  <!-- Right Torch -->
+  <path d="M 545,240 L 555,240 L 558,260 L 542,260 Z" fill="#334155"/>
+  <circle cx="550" cy="235" r="10" fill="#f59e0b"/>
+  <circle cx="550" cy="235" r="50" fill="url(#torchGlow)"/>
+
+  <!-- Courtyard Flagstones Ground -->
+  <polygon points="0,380 800,380 800,400 0,400" fill="#131926"/>
+
+  <rect width="800" height="400" fill="none" stroke="#253249" stroke-width="4"/>
+</svg>

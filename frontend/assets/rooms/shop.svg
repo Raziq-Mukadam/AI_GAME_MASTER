@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c1611"/>
+      <stop offset="100%" stop-color="#2a2019"/>
+    </linearGradient>
+    <radialGradient id="lampWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="#f59e0b" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#b45309" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#78350f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="woodBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3e2717"/>
+      <stop offset="50%" stop-color="#4a301e"/>
+      <stop offset="100%" stop-color="#2c1a0f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wall Background -->
+  <rect width="800" height="400" fill="url(#wallGrad)"/>
+
+  <!-- Timber Ceiling Beams -->
+  <rect x="0" y="0" width="800" height="35" fill="url(#woodBeam)"/>
+  <rect x="140" y="0" width="30" height="400" fill="url(#woodBeam)" opacity="0.4"/>
+  <rect x="630" y="0" width="30" height="400" fill="url(#woodBeam)" opacity="0.4"/>
+
+  <!-- Hanging Dried Herb Bundles -->
+  <g stroke="#65a30d" stroke-width="2" opacity="0.8">
+    <path d="M 80,35 L 75,70 Q 70,85 75,95 M 80,70 Q 88,85 82,95 M 80,35 L 80,98"/>
+    <path d="M 230,35 L 225,75 Q 218,90 226,105 M 230,75 Q 238,90 234,105 M 230,35 L 230,110"/>
+    <path d="M 540,35 L 535,65 Q 528,80 536,95 M 540,65 Q 548,80 544,95 M 540,35 L 540,100"/>
+  </g>
+
+  <!-- Massive Wooden Shelving Unit (Back Wall) -->
+  <rect x="60" y="80" width="680" height="15" fill="url(#woodBeam)"/>
+  <rect x="60" y="145" width="680" height="15" fill="url(#woodBeam)"/>
+  <rect x="60" y="210" width="680" height="15" fill="url(#woodBeam)"/>
+
+  <!-- Potion Bottles on Shelves (Glowing Ruby, Emerald, Sapphire, Gold) -->
+  <!-- Top Shelf Bottles -->
+  <g>
+    <!-- Red Potion -->
+    <path d="M 100,75 L 100,68 L 104,68 L 104,75 L 112,80 L 92,80 Z" fill="#ef4444"/>
+    <circle cx="102" cy="74" r="14" fill="#ef4444" opacity="0.4"/>
+    <!-- Blue Potion -->
+    <path d="M 130,75 L 130,68 L 134,68 L 134,75 L 142,80 L 122,80 Z" fill="#3b82f6"/>
+    <!-- Green Vial -->
+    <rect x="160" y="60" width="12" height="20" rx="3" fill="#22c55e"/>
+    <!-- Jars of Ingredients -->
+    <rect x="280" y="55" width="22" height="25" rx="2" fill="#ca8a04" opacity="0.8"/>
+    <rect x="310" y="52" width="24" height="28" rx="2" fill="#a16207" opacity="0.8"/>
+    <rect x="440" y="58" width="18" height="22" rx="2" fill="#0284c7"/>
+    <rect x="470" y="54" width="26" height="26" rx="2" fill="#eab308"/>
+  </g>
+
+  <!-- Middle Shelf Items -->
+  <g>
+    <!-- Scrolls -->
+    <rect x="95" y="132" width="40" height="13" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+    <rect x="100" y="122" width="35" height="11" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+    <!-- Greater Healing Potion (Elixir) -->
+    <path d="M 285,140 L 285,128 L 295,128 L 295,140 L 305,145 L 275,145 Z" fill="#ec4899"/>
+    <circle cx="290" cy="138" r="18" fill="#ec4899" opacity="0.3"/>
+    <!-- Brass Scales -->
+    <path d="M 470,145 L 510,145 M 490,145 L 490,105 M 470,115 L 510,115" stroke="#f59e0b" stroke-width="3"/>
+    <!-- Books stacked -->
+    <rect x="610" y="130" width="45" height="15" fill="#7c2d12"/>
+    <rect x="615" y="117" width="40" height="13" fill="#1e3a8a"/>
+    <rect x="618" y="106" width="35" height="11" fill="#14532d"/>
+  </g>
+
+  <!-- Shop Floor -->
+  <rect x="0" y="320" width="800" height="80" fill="#1c130d"/>
+  <path d="M 0,345 L 800,345 M 0,375 L 800,375" stroke="#120c08" stroke-width="2"/>
+
+  <!-- Countertop (Polished Timber) -->
+  <polygon points="120,290 680,290 710,380 90,380" fill="url(#woodBeam)"/>
+  <polygon points="120,290 680,290 680,310 120,310" fill="#5c3a21"/>
+
+  <!-- Items on Counter -->
+  <!-- Cash Box / Scale -->
+  <rect x="180" y="270" width="45" height="25" rx="3" fill="#78350f" stroke="#d97706" stroke-width="2"/>
+  <circle cx="235" cy="285" r="5" fill="#f59e0b"/>
+  <circle cx="245" cy="287" r="5" fill="#f59e0b"/>
+  <circle cx="240" cy="282" r="5" fill="#f59e0b"/>
+  <!-- Mortar & Pestle -->
+  <ellipse cx="580" cy="282" rx="16" ry="10" fill="#475569"/>
+  <line x1="585" y1="280" x2="600" y2="260" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Central Hanging Brass Lantern & Volumetric Glow -->
+  <line x1="400" y1="35" x2="400" y2="130" stroke="#f59e0b" stroke-width="3"/>
+  <path d="M 385,130 L 415,130 L 420,165 L 380,165 Z" fill="#78350f" stroke="#d97706" stroke-width="2"/>
+  <circle cx="400" cy="150" r="14" fill="#fef08a"/>
+  <!-- Grand Warm Glow -->
+  <circle cx="400" cy="170" r="240" fill="url(#lampWarm)" opacity="0.85"/>
+
+  <rect width="800" height="400" fill="none" stroke="#382618" stroke-width="4"/>
+</svg>
