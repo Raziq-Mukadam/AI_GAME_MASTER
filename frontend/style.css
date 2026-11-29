@@ -123,29 +123,29 @@ body.parchment-desk-theme {
     conic-gradient(from 45deg, transparent 0deg 40deg, rgba(179, 126, 40, 0.15) 45deg, transparent 50deg 85deg, rgba(179, 126, 40, 0.15) 90deg, transparent 95deg 130deg, rgba(179, 126, 40, 0.15) 135deg, transparent 140deg 175deg, rgba(179, 126, 40, 0.15) 180deg, transparent 185deg 220deg, rgba(179, 126, 40, 0.15) 225deg, transparent 230deg 265deg, rgba(179, 126, 40, 0.15) 270deg, transparent 275deg 310deg, rgba(179, 126, 40, 0.15) 315deg, transparent 320deg);
   border-radius: 50%;
   pointer-events: none;
-  opacity: 0.7;
+  opacity: 0.35;
+  z-index: 0;
 }
 
-/* Lower-Left Antique Candlestick & Radiant Warm Flame Glow */
-.candle-stand {
-  position: absolute;
-  bottom: 35px;
-  left: 20px;
-  width: 80px;
-  height: 110px;
+/* Sidebar Antique Candlestick & Radiant Warm Flame Glow (Matching Reference Image) */
+.candle-sidebar-wrap {
+  position: relative;
+  margin-top: 14px;
+  width: 100%;
+  height: 90px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-left: 10px;
   pointer-events: none;
-  z-index: 2;
 }
 
 .candle-flame-glow {
   position: absolute;
-  top: 15px;
-  left: 25px;
-  width: 130px;
-  height: 130px;
+  top: -10px;
+  left: -5px;
+  width: 110px;
+  height: 110px;
   background: radial-gradient(circle, rgba(255, 215, 90, 0.5) 0%, rgba(245, 158, 11, 0.22) 40%, transparent 70%);
   border-radius: 50%;
   filter: blur(8px);
@@ -159,7 +159,7 @@ body.parchment-desk-theme {
 }
 
 .candle-holder-art {
-  font-size: 38px;
+  font-size: 40px;
   position: relative;
   z-index: 1;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
@@ -1113,6 +1113,9 @@ body.parchment-desk-theme {
   border-radius: var(--radius-sm);
   padding: 14px 18px;
   margin-top: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .astrolabe-summary {
@@ -1142,12 +1145,25 @@ body.parchment-desk-theme {
   margin-top: 14px;
   padding-top: 14px;
   border-top: 1px dashed rgba(138, 98, 48, 0.3);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .astrolabe-two-col {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.astrolabe-col {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .astrolabe-subhead {
@@ -1157,6 +1173,13 @@ body.parchment-desk-theme {
   text-transform: uppercase;
   color: var(--ink-secondary);
   margin-bottom: 8px;
+}
+
+.astrolabe-field {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 10px;
 }
 
 .astrolabe-dim {
@@ -1175,7 +1198,11 @@ body.parchment-desk-theme {
   padding: 6px 10px;
   border-radius: 2px;
   color: var(--ink-primary);
-  margin-bottom: 8px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .astrolabe-trace-box {
@@ -1186,21 +1213,32 @@ body.parchment-desk-theme {
   padding: 6px 10px;
   border-radius: 2px;
   color: var(--ink-secondary);
-  margin-bottom: 8px;
-  max-height: 120px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  max-height: 140px;
   overflow-y: auto;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .scholar-astrolabe-panel pre {
   background: rgba(255, 255, 255, 0.75);
   border: 1px solid rgba(138, 98, 48, 0.35);
   border-radius: 2px;
-  padding: 8px;
+  padding: 8px 10px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: #1e3a8a;
-  max-height: 140px;
-  overflow: auto;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  max-height: 160px;
+  overflow-x: auto;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
@@ -1359,6 +1397,12 @@ body.parchment-desk-theme {
     padding-bottom: 20px;
   }
   .scene-engraving-frame {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  .astrolabe-two-col {
     grid-template-columns: 1fr;
   }
 }
