@@ -111,6 +111,47 @@ def check_win_condition(state: GameState, world: dict) -> bool:
     return False
 
 
+def process_room_hazard(state: GameState, room_id: str, world: dict) -> tuple[str, int]:
+    """
+    Check if the destination room has an active hazard, trap, or enemy encounter.
+    Inflicts damage if the player does not carry the counter/protection item.
+    Returns (hazard_message, damage_taken).
+    """
+    hazards = world.get("hazards", [])
+    for hazard in hazards:
+        if hazard.get("room") == room_id:
+            hazard_id = hazard.get("id")
+            # If hazard is single-trigger and already triggered, skip
+            if hazard_id in state.triggered_hazards:
+                continue
+
+            avoid_item = hazard.get("avoid_with")
+            if avoid_item and avoid_item in state.inventory:
+                state.triggered_hazards.append(hazard_id)
+                avoid_msg = hazard.get("avoid_message", "")
+                return avoid_msg, 0
+
+            # Damage is dealt
+            damage = hazard.get("damage", 10)
+            state.health = max(0, state.health - damage)
+            state.triggered_hazards.append(hazard_id)
+
+            if state.health <= 0:
+                state.game_over = True
+                msg = (
+                    f"{hazard.get('trigger_message', '')} "
+                    f"Thy health has fallen to 0 HP. You have succumbed to the perils of the realm."
+                )
+            else:
+                msg = (
+                    f"{hazard.get('trigger_message', '')} "
+                    f"[Health: {state.health}/{state.max_health}]"
+                )
+            return msg, damage
+
+    return "", 0
+
+
 def create_new_game(session_id: str) -> GameState:
     """Initialize a brand-new game state from the world configuration."""
     world = load_world()
@@ -129,6 +170,7 @@ def create_new_game(session_id: str) -> GameState:
         coins=config.get("starting_coins", 20),
         item_locations=item_locations,
         unlocked_doors=[],
+        triggered_hazards=[],
     )
 
 
@@ -246,13 +288,19 @@ def execute_action(state: GameState, action: GameAction) -> dict:
                     state.current_room = destination
                     state.turn_count += 1
                     check_win_condition(state, world)
+                    hazard_msg, damage = process_room_hazard(state, destination, world)
+                    base_msg = (
+                        f"{door.get('unlock_message', f'You unlocked the door with the {key_name}.')} "
+                        f"You move to {rooms[destination]['name']}."
+                    )
+                    full_msg = f"{base_msg} {hazard_msg}".strip() if hazard_msg else base_msg
                     return {
                         "success": True,
-                        "message": (
-                            f"{door.get('unlock_message', f'You unlocked the door with the {key_name}.')} "
-                            f"You move to {rooms[destination]['name']}."
-                        ),
+                        "message": full_msg,
                         "game_won": state.game_won,
+                        "game_over": state.game_over,
+                        "health": state.health,
+                        "damage_taken": damage,
                     }
                 else:
                     return {
@@ -263,11 +311,17 @@ def execute_action(state: GameState, action: GameAction) -> dict:
         state.current_room = destination
         state.turn_count += 1
         check_win_condition(state, world)
+        hazard_msg, damage = process_room_hazard(state, destination, world)
+        base_msg = f"You move to {rooms[destination]['name']}."
+        full_msg = f"{base_msg} {hazard_msg}".strip() if hazard_msg else base_msg
 
         return {
             "success": True,
-            "message": f"You move to {rooms[destination]['name']}.",
+            "message": full_msg,
             "game_won": state.game_won,
+            "game_over": state.game_over,
+            "health": state.health,
+            "damage_taken": damage,
         }
 
     # 5. UNLOCK

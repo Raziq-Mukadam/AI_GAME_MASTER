@@ -109,3 +109,21 @@ Welcome to **The Lost Kingdom**, a deterministic interactive fantasy adventure n
   - If the player's health drops to 0, the game registers defeat (`game_over = True`).
 - **Post-Game State:**
   - Once a game is won or over, no further actions can modify the world; the player must start a new session to embark on a fresh journey.
+
+---
+
+## 8. Environmental Hazards, Traps, and Enemies
+
+The wilderness beyond the Quiet Village harbors perils that test the adventurer's vitality:
+
+- **Poison Brambles (`Dark Forest`):**
+  - Vicious thorns scrape across unwary travelers, inflicting **15 damage**.
+  - **Countermeasure:** Carrying an `Iron Shield` deflects the briars, avoiding all damage.
+- **Subterranean Cave-In (`Abandoned Mine`):**
+  - Pitch-black darkness and crumbling tunnel ceilings collapse upon travelers, inflicting **20 damage**.
+  - **Countermeasure:** Carrying a lit `Torch` illuminates unstable rock overhead and warns the adventurer in time to step clear.
+- **Citadel Specter (`Castle Gate`):**
+  - A shrieking vengeful wraith haunts the fortress battlements, dealing **25 damage** in chilling ghostly frost.
+  - **Countermeasure:** The consecrated `Sacred Amulet` from the Underground Sanctuary repels the spectral presence with radiant celestial warding.
+
+Hazards are defined completely in YAML (`game/world.yaml`), trigger deterministically upon entering the perilous zone, record in session state, and can be survived or restored using the realm's healing potions.

@@ -239,6 +239,31 @@ locked_doors:
     lock_message: "A massive runic stone door blocks the passage down to the sanctuary. You need the Silver Key."
     unlock_message: "The Silver Key turns smoothly in the celestial lock. The runic stone door grinds open, revealing the sanctuary."
 
+hazards:
+  - id: "forest_thorns"
+    name: "Poison Brambles"
+    room: "forest"
+    damage: 15
+    avoid_with: "iron_shield"
+    avoid_message: "Your Iron Shield deflects the sharp, venomous briars reaching out from the shadows."
+    trigger_message: "Vicious poisoned brambles lash across your boots and arms as you tread into the wildwoods, inflicting 15 damage! (An iron shield can ward off these briars)."
+
+  - id: "mine_cavein"
+    name: "Subterranean Cave-In"
+    room: "abandoned_mine"
+    damage: 20
+    avoid_with: "torch"
+    avoid_message: "Your lit Torch illuminates unstable overhead rock, allowing you to sidestep a falling ceiling collapse."
+    trigger_message: "In the pitch-black mine, jagged rocks and heavy shale crash down from the ceiling, striking you for 20 damage! (Carrying a torch would reveal the danger in advance)."
+
+  - id: "castle_shadow_curse"
+    name: "Citadel Specter"
+    room: "castle_gate"
+    damage: 25
+    avoid_with: "sacred_amulet"
+    avoid_message: "The Sacred Amulet pulses with brilliant celestial light, instantly repelling the spectral wraith guarding the citadel."
+    trigger_message: "A vengeful castle wraith shrieks from the high battlements, striking you with chilling ghostly claws for 25 damage! (A sacred amulet from the sanctuary would repel this specter)."
+
 shop:
   room: "shop"
   items:
