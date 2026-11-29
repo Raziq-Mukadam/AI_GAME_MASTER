@@ -94,6 +94,135 @@ const ITEM_ICONS = {
 };
 
 /**
+ * Bold Narrator Voice Controller (Web Speech API)
+ * Automatically discovers deep, commanding English male voices and tunes
+ * baritone pitch and measured storytelling cadence.
+ */
+const NarratorVoice = {
+  enabled: localStorage.getItem("narratorVoiceEnabled") !== "false",
+  selectedVoice: null,
+
+  init() {
+    if (!("speechSynthesis" in window)) {
+      if ($("voice-toggle")) $("voice-toggle").classList.add("hidden");
+      return;
+    }
+
+    this.updateToggleUI();
+    this.loadVoices();
+
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = () => this.loadVoices();
+    }
+
+    const toggleBtn = $("voice-toggle");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => this.toggle());
+    }
+  },
+
+  loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    const voices = window.speechSynthesis.getVoices();
+    if (!voices || voices.length === 0) return;
+
+    // Preference hierarchy for bold, deep, dramatic narrator voices:
+    // 1. Natural / Neural English male voices (e.g., "Natural", "Guy", "Ryan", "David", "George")
+    // 2. Recognized deep English male voices
+    // 3. Any English male voice
+    // 4. Any English voice
+    const candidates = [
+      (v) => /natural/i.test(v.name) && /(male|guy|david|ryan|george|arthur|daniel)/i.test(v.name) && v.lang.startsWith("en"),
+      (v) => /(david|ryan|george|mark|guy|arthur|oliver|daniel|richard)/i.test(v.name) && v.lang.startsWith("en"),
+      (v) => /uk english male|english.*male/i.test(v.name),
+      (v) => /en-gb/i.test(v.lang) && !/female|zira|susan|hazel/i.test(v.name),
+      (v) => v.lang.startsWith("en-GB"),
+      (v) => v.lang.startsWith("en-US") && !/female|zira|susan|hazel/i.test(v.name),
+      (v) => v.lang.startsWith("en")
+    ];
+
+    for (const test of candidates) {
+      const match = voices.find(test);
+      if (match) {
+        this.selectedVoice = match;
+        break;
+      }
+    }
+
+    if (!this.selectedVoice && voices.length > 0) {
+      this.selectedVoice = voices[0];
+    }
+  },
+
+  toggle() {
+    this.enabled = !this.enabled;
+    localStorage.setItem("narratorVoiceEnabled", this.enabled ? "true" : "false");
+    this.updateToggleUI();
+
+    if (!this.enabled && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    } else if (this.enabled) {
+      this.speak("Narrator voice active.");
+    }
+  },
+
+  updateToggleUI() {
+    const btn = $("voice-toggle");
+    const icon = $("voice-icon");
+    const label = $("voice-label");
+    if (!btn || !icon || !label) return;
+
+    if (this.enabled) {
+      btn.classList.remove("voice-muted");
+      icon.textContent = "🔊";
+      label.textContent = "Voice: ON";
+      btn.title = "Narrator voice is ON (click to mute)";
+    } else {
+      btn.classList.add("voice-muted");
+      icon.textContent = "🔇";
+      label.textContent = "Voice: MUTED";
+      btn.title = "Narrator voice is MUTED (click to enable)";
+    }
+  },
+
+  cleanText(text) {
+    if (!text) return "";
+    return text
+      .replace(/\[.*?\]/g, "")
+      .replace(/\(.*?could.*?\)/gi, "")
+      .replace(/[✦✧❖🧭📜👑🗝️🧪⚗️🌿🔥⛏️📖💎🛡️🔮⚜️✍️🔊🕯️]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  },
+
+  speak(rawText) {
+    if (!this.enabled || !("speechSynthesis" in window)) return;
+    const text = this.cleanText(rawText);
+    if (!text) return;
+
+    try {
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (this.selectedVoice) {
+        utterance.voice = this.selectedVoice;
+      }
+
+      // Bold, deep Game Master tuning:
+      // Lower pitch (0.82) creates an authoritative, resonant baritone tone
+      utterance.pitch = 0.82;
+      // Slightly measured pace (0.92) for clear, dramatic storytelling cadence
+      utterance.rate = 0.92;
+      utterance.volume = 1.0;
+
+      window.speechSynthesis.speak(utterance);
+    } catch (err) {
+      console.warn("Voice narration error:", err);
+    }
+  }
+};
+
+/**
  * Convert snake_case or ids to Title Case
  */
 function formatName(str) {
@@ -126,8 +255,9 @@ function appendJournalEntry(command, narration, actionResults = []) {
   entryEl.className = "chronicle-entry";
 
   // Player Command Header
+  let playerRow = null;
   if (command) {
-    const playerRow = document.createElement("div");
+    playerRow = document.createElement("div");
     playerRow.className = "entry-quill-command";
 
     const turnSpan = document.createElement("span");
@@ -157,10 +287,24 @@ function appendJournalEntry(command, narration, actionResults = []) {
   }
 
   if (narration) {
+    // Add audio replay button
+    if (playerRow) {
+      const replayBtn = document.createElement("button");
+      replayBtn.type = "button";
+      replayBtn.className = "voice-replay-btn";
+      replayBtn.title = "Listen to narration voice";
+      replayBtn.innerHTML = "<span>🔊</span> Listen";
+      replayBtn.addEventListener("click", () => NarratorVoice.speak(narration));
+      playerRow.appendChild(replayBtn);
+    }
+
     const proseCard = document.createElement("div");
     proseCard.className = `chronicle-prose ${narrativeClass}`;
     proseCard.textContent = narration;
     entryEl.appendChild(proseCard);
+
+    // Speak automatically if bold voice is enabled
+    NarratorVoice.speak(narration);
   }
 
   feed.appendChild(entryEl);
@@ -709,6 +853,8 @@ $("command-form").addEventListener("submit", (e) => {
 });
 
 // Initial boot check
+NarratorVoice.init();
+
 if (sessionId) {
   loadExistingSession(sessionId);
 }

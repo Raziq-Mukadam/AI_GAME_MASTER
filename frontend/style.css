@@ -265,6 +265,45 @@ body.parchment-desk-theme {
   box-shadow: 0 0 10px rgba(179, 126, 40, 0.4);
 }
 
+.voice-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #4a2916 0%, #2e170b 100%);
+  border: 1px solid var(--ink-gold);
+}
+
+.voice-toggle-btn.voice-muted {
+  opacity: 0.65;
+  background: linear-gradient(180deg, #2b1d16 0%, #170d08 100%);
+  border-color: rgba(138, 98, 48, 0.4);
+  color: var(--ink-faint);
+}
+
+.voice-replay-btn {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(138, 98, 48, 0.35);
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 3px;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.voice-replay-btn:hover {
+  background: #ffffff;
+  color: var(--ink-primary);
+  border-color: var(--ink-gold-bright);
+  transform: translateY(-1px);
+}
+
 /* ==========================================================================
    MANUSCRIPT TWO-PANEL GRID
    ========================================================================== */
