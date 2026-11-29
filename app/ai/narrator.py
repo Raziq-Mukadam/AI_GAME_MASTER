@@ -63,7 +63,7 @@ def narrate_result(
         response = requests.post(
             OLLAMA_URL,
             json=payload,
-            timeout=15,
+            timeout=(2.0, 15.0),
         )
         response.raise_for_status()
         content = response.json().get("message", {}).get("content", "").strip()
