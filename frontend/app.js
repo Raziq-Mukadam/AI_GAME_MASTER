@@ -1,4 +1,4 @@
-// The Lost Kingdom — Premium RPG Client Controller
+// The Lost Kingdom — Parchment Manuscript Adventure Client Controller
 const API = "/api";
 
 let sessionId = localStorage.getItem("gameSessionId");
@@ -8,11 +8,12 @@ let lastRenderedEntry = null;
 
 const $ = (id) => document.getElementById(id);
 
-// Metadata for Rooms: Categories, Sensory Defaults & Art
+// Metadata for Rooms: Categories, Sensory Defaults, Descriptive Prose & Art
 const ROOM_METADATA = {
   village: {
     title: "Quiet Village",
     category: "VALLEY OUTSKIRTS",
+    description: "A tranquil hamlet nestled in the shadow of mist-shrouded hills. Stone cottages line a cobblestone path leading north toward the wildwoods and east to a bustling general store.",
     art: "/assets/rooms/village.svg",
     sound: "Distant mountain streams murmur gently, and the soft rustle of thatched eaves stirs in the breeze.",
     lighting: "Warm amber light filters through diamond-paned cottage windows onto the worn grey stones."
@@ -20,6 +21,7 @@ const ROOM_METADATA = {
   forest: {
     title: "Dark Forest",
     category: "FORBIDDEN WILDS",
+    description: "Towering ancient pine trees blot out most of the sky. Moss-draped boughs creak in the wind. A narrow trail winds south back toward the village, east toward a rocky hillside, and north toward the silhouette of castle towers.",
     art: "/assets/rooms/forest.svg",
     sound: "The eerie hoot of a night owl and the brittle snap of dry twigs beneath the pine canopy.",
     lighting: "Pale shafts of silvery mist pierce the dense canopy, casting twisted shadows along the forest floor."
@@ -27,6 +29,7 @@ const ROOM_METADATA = {
   shop: {
     title: "Village Shop",
     category: "TRADING POST",
+    description: "A warm, cluttered shop smelling of dried herbs and woodsmoke. Shelves are stocked with supplies, potions, and curious trinkets. Barnaby the shopkeeper stands behind a polished wooden counter.",
     art: "/assets/rooms/shop.svg",
     sound: "A cheerful brass bell tinkles over the oak door, accompanied by the gentle bubbling of an herb kettle.",
     lighting: "Cozy illumination from hanging brass lamps reflects off colorful rows of glass tincture bottles."
@@ -34,6 +37,7 @@ const ROOM_METADATA = {
   abandoned_mine: {
     title: "Abandoned Mine",
     category: "SUBTERRANEAN EXCAVATION",
+    description: "A cavernous mine entrance carved into the mountainside. Old support beams creak under heavy rock. Broken ore carts sit on rusted iron rails leading deeper into the dark.",
     art: "/assets/rooms/abandoned_mine.svg",
     sound: "Drip... drip... water echoes rhythmically from deep fissures in the bedrock.",
     lighting: "Sparse, glittering phosphorescence from raw crystal veins gleams faintly in the pitch darkness."
@@ -41,6 +45,7 @@ const ROOM_METADATA = {
   ancient_library: {
     title: "Ancient Library",
     category: "SCHOLAR'S SANCTUM",
+    description: "Vast concentric rows of mahogany bookshelves reach toward vaulted stone arches. Shafts of dust-mote light illuminate parchment scrolls and leather-bound tomes. Master Eldrin sits quietly at a reading desk.",
     art: "/assets/rooms/ancient_library.svg",
     sound: "The whisper of turning parchment and the faint hum of ancient warding runes.",
     lighting: "Dust motes dance in majestic beams of amber light streaming down through arched clerestory windows."
@@ -48,6 +53,7 @@ const ROOM_METADATA = {
   castle_gate: {
     title: "Castle Gate",
     category: "FORTRESS COURTYARD",
+    description: "A colossal portcullis of black iron stands between two towering bastions of weathered stone. Statues of long-forgotten monarchs stand vigil along the battlements.",
     art: "/assets/rooms/castle_gate.svg",
     sound: "The mournful whistle of wind through cracked battlements and the fluttering of tattered royal pennants.",
     lighting: "Dramatic stormlight casts long, austere shadows across the cracked flagstones of the courtyard."
@@ -55,6 +61,7 @@ const ROOM_METADATA = {
   throne_room: {
     title: "Throne Room",
     category: "SEAT OF KINGS",
+    description: "A cavernous hall of grand arches and banners of crimson and gold. At the far end stands an ornate throne carved from white stone, where the ancient kings once ruled.",
     art: "/assets/rooms/throne_room.svg",
     sound: "Solemn silence, broken only by the occasional flutter of birds nesting in the high stone vaulting.",
     lighting: "Brilliant shafts of kaleidoscopic light beam down from stained glass rose windows, illuminating golden flecks in the marble floor."
@@ -62,6 +69,7 @@ const ROOM_METADATA = {
   underground_sanctuary: {
     title: "Underground Sanctuary",
     category: "SACRED HOLLOW",
+    description: "A hidden subterranean sanctuary carved from luminous quartz crystals. Pools of glowing water illuminate ancient carved pillars with an ethereal sapphire luminescence. Keeper Oakhaven kneels in quiet contemplation.",
     art: "/assets/rooms/underground_sanctuary.svg",
     sound: "The melodic, crystalline chime of subterranean waterfalls cascading into still, glowing pools.",
     lighting: "Bioluminescent teal and azure moss bathes the cavern in an ethereal, soothing glow."
@@ -96,7 +104,7 @@ function formatName(str) {
 }
 
 /**
- * Append entry to Adventure Journal Feed
+ * Append entry to Adventure Chronicle Feed
  */
 function appendJournalEntry(command, narration, actionResults = []) {
   if (!narration && !command) return;
@@ -115,21 +123,21 @@ function appendJournalEntry(command, narration, actionResults = []) {
   }
 
   const entryEl = document.createElement("div");
-  entryEl.className = "journal-entry";
+  entryEl.className = "chronicle-entry";
 
   // Player Command Header
   if (command) {
     const playerRow = document.createElement("div");
-    playerRow.className = "entry-player-wrap";
+    playerRow.className = "entry-quill-command";
 
     const turnSpan = document.createElement("span");
-    turnSpan.className = "turn-badge";
+    turnSpan.className = "entry-turn-tag";
     const currentTurn = latestState ? latestState.turn_count : 0;
     turnSpan.textContent = `Turn ${currentTurn}`;
     playerRow.appendChild(turnSpan);
 
-    const cmdSpan = document.createElement("div");
-    cmdSpan.className = "player-quill-cmd";
+    const cmdSpan = document.createElement("span");
+    cmdSpan.className = "entry-cmd-text";
     cmdSpan.textContent = `> ${command}`;
     playerRow.appendChild(cmdSpan);
 
@@ -150,7 +158,7 @@ function appendJournalEntry(command, narration, actionResults = []) {
 
   if (narration) {
     const proseCard = document.createElement("div");
-    proseCard.className = `narrator-prose-card ${narrativeClass}`;
+    proseCard.className = `chronicle-prose ${narrativeClass}`;
     proseCard.textContent = narration;
     entryEl.appendChild(proseCard);
   }
@@ -177,6 +185,7 @@ function updateState(state) {
   const meta = ROOM_METADATA[roomId] || {
     title: formatName(roomId),
     category: "THE REALM",
+    description: "An unfamiliar territory unfolds before you in the Lost Kingdom.",
     art: "/assets/rooms/village.svg",
     sound: "The gentle murmur of the surrounding wilds.",
     lighting: "Ambient light illuminates your path."
@@ -185,11 +194,25 @@ function updateState(state) {
   // Header & Status
   $("location").textContent = meta.title;
   $("room-display-name").textContent = meta.title;
-  $("room-tag-category").textContent = meta.category;
+  if ($("room-tag-category")) {
+    $("room-tag-category").textContent = meta.category;
+  }
+  if ($("room-prose-description")) {
+    $("room-prose-description").textContent = meta.description;
+  }
 
   // Sensory details
   $("sensory-sound-text").textContent = meta.sound;
   $("sensory-lighting-text").textContent = meta.lighting;
+
+  // Active Quest Objective Update based on crown possession
+  if (state.inventory && state.inventory.includes("golden_crown")) {
+    if ($("active-quest-name")) $("active-quest-name").textContent = "The Sovereign Return";
+    if ($("active-quest-desc")) $("active-quest-desc").textContent = "You bear the Golden Crown! Escape the fortress and return safely to the Quiet Village to restore the realm.";
+  } else {
+    if ($("active-quest-name")) $("active-quest-name").textContent = "The Sovereign Crown";
+    if ($("active-quest-desc")) $("active-quest-desc").textContent = "Recover the fabled Golden Crown from the high throne room and deliver it safely to the Quiet Village.";
+  }
 
   // Update Artwork
   const artImg = $("room-art-img");
@@ -213,11 +236,11 @@ function updateState(state) {
   const healthBar = $("health-bar");
   healthBar.style.width = `${pct}%`;
   if (pct < 30) {
-    healthBar.style.background = "linear-gradient(90deg, #ef4444, #dc2626)";
+    healthBar.style.background = "linear-gradient(90deg, #dc2626, #b91c1c)";
   } else if (pct < 60) {
-    healthBar.style.background = "linear-gradient(90deg, #f59e0b, #d97706)";
+    healthBar.style.background = "linear-gradient(90deg, #d97706, #b45309)";
   } else {
-    healthBar.style.background = "linear-gradient(90deg, #10b981, #059669)";
+    healthBar.style.background = "linear-gradient(90deg, #059669, #047857)";
   }
 
   // Coins & Turns
@@ -228,15 +251,15 @@ function updateState(state) {
   const statusEl = $("game-status");
   if (state.game_won) {
     statusEl.textContent = "Victory!";
-    statusEl.className = "quest-pill quest-won";
+    statusEl.className = "parchment-quest-status";
     showVictoryModal(state);
   } else if (state.game_over) {
     statusEl.textContent = "Defeated";
-    statusEl.className = "quest-pill quest-lost";
+    statusEl.className = "parchment-quest-status";
     showGameOverModal();
   } else {
     statusEl.textContent = "Exploring";
-    statusEl.className = "quest-pill quest-active";
+    statusEl.className = "parchment-quest-status";
   }
 
   // Inventory & Ground items
@@ -248,7 +271,7 @@ function updateState(state) {
 }
 
 /**
- * Render player inventory list with cards and action buttons
+ * Render player inventory list with token cards matching reference rewards row
  */
 function renderInventory(items) {
   const list = $("inventory");
@@ -258,8 +281,8 @@ function renderInventory(items) {
 
   if (!items || items.length === 0) {
     const li = document.createElement("li");
-    li.className = "inventory-empty-state";
-    li.innerHTML = '<span class="empty-backpack-icon">👝</span><p>Your pack is currently empty</p>';
+    li.className = "inventory-empty-note";
+    li.innerHTML = '<span class="empty-tray-icon">👝</span><p>Your pack carries no relics</p>';
     list.appendChild(li);
     return;
   }
@@ -272,42 +295,37 @@ function renderInventory(items) {
 
   Object.entries(counts).forEach(([itemId, qty]) => {
     const li = document.createElement("li");
-    li.className = "inventory-item-card";
+    li.className = "inventory-token-card";
 
-    const info = document.createElement("div");
-    info.className = "item-info";
+    const iconSpan = document.createElement("span");
+    iconSpan.className = "token-icon-wrap";
+    iconSpan.textContent = ITEM_ICONS[itemId] || "📦";
+    li.appendChild(iconSpan);
 
-    const icon = document.createElement("span");
-    icon.className = "item-avatar-icon";
-    icon.textContent = ITEM_ICONS[itemId] || "📦";
-    info.appendChild(icon);
+    const metaDiv = document.createElement("div");
+    metaDiv.className = "token-meta";
 
-    const nameText = document.createElement("span");
-    nameText.className = "item-name-text";
-    nameText.textContent = formatName(itemId);
-    info.appendChild(nameText);
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "token-name";
+    nameSpan.textContent = formatName(itemId);
+    metaDiv.appendChild(nameSpan);
 
-    if (qty > 1) {
-      const qtyTag = document.createElement("span");
-      qtyTag.className = "item-qty-tag";
-      qtyTag.textContent = `(x${qty})`;
-      info.appendChild(qtyTag);
-    }
-    li.appendChild(info);
+    const qtySpan = document.createElement("span");
+    qtySpan.className = "token-qty";
+    qtySpan.textContent = qty > 1 ? `x${qty}` : "1 relic";
+    metaDiv.appendChild(qtySpan);
 
-    const btns = document.createElement("div");
-    btns.className = "item-btns";
+    li.appendChild(metaDiv);
 
-    // "Use" button for usable items
+    // "Use" / "Consume" button for usable items
     const useBtn = document.createElement("button");
     useBtn.type = "button";
-    useBtn.className = "item-action-tiny";
+    useBtn.className = "token-action-btn";
     useBtn.textContent = itemId.includes("potion") || itemId.includes("salve") ? "Consume" : "Use";
     useBtn.title = `Use ${formatName(itemId)}`;
     useBtn.addEventListener("click", () => sendCommand(`use ${itemId.replace(/_/g, " ")}`));
-    btns.appendChild(useBtn);
+    li.appendChild(useBtn);
 
-    li.appendChild(btns);
     list.appendChild(li);
   });
 }
@@ -320,7 +338,7 @@ function renderGroundItems(state) {
   container.replaceChildren();
 
   if (!state || !state.item_locations) {
-    container.innerHTML = '<span class="faint-italic">No items on the ground</span>';
+    container.innerHTML = '<span class="faint-ink">No items on ground</span>';
     return;
   }
 
@@ -330,14 +348,14 @@ function renderGroundItems(state) {
     .map(([itemId]) => itemId);
 
   if (itemsInRoom.length === 0) {
-    container.innerHTML = '<span class="faint-italic">No items on the ground</span>';
+    container.innerHTML = '<span class="faint-ink">No items on ground</span>';
     return;
   }
 
   itemsInRoom.forEach((itemId) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "ground-item-chip";
+    btn.className = "parchment-ground-chip";
     const icon = ITEM_ICONS[itemId] || "✨";
     btn.textContent = `+ ${icon} Take ${formatName(itemId)}`;
     btn.title = `Pick up ${formatName(itemId)}`;
@@ -347,7 +365,7 @@ function renderGroundItems(state) {
 }
 
 /**
- * Update Surroundings: Exits & NPC
+ * Update Surroundings: Exits, NPC & Sensory Prose
  */
 function updateSurroundings(actionResults) {
   if (!actionResults || actionResults.length === 0) return;
@@ -360,12 +378,12 @@ function updateSurroundings(actionResults) {
 
       const exitEntries = Object.entries(res.exits);
       if (exitEntries.length === 0) {
-        exitsContainer.innerHTML = '<span class="faint-italic">No exits visible</span>';
+        exitsContainer.innerHTML = '<span class="faint-ink">No exits visible</span>';
       } else {
         exitEntries.forEach(([dir, dest]) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "pathway-chip";
+          btn.className = "parchment-path-chip";
           const dirArrow = dir === "north" ? "↑" : dir === "south" ? "↓" : dir === "east" ? "→" : "←";
           btn.textContent = `${dirArrow} ${dir.toUpperCase()} (${formatName(dest)})`;
           btn.title = `Move ${dir} toward ${formatName(dest)}`;
@@ -377,15 +395,22 @@ function updateSurroundings(actionResults) {
 
     // NPC
     if (res.npc) {
-      $("room-npc").innerHTML = `<button type="button" class="npc-chip" id="npc-talk-btn">💬 Speak with ${res.npc}</button>`;
+      $("room-npc").innerHTML = `<button type="button" class="parchment-npc-chip" id="npc-talk-btn">💬 Speak with ${res.npc}</button>`;
       $("npc-talk-btn").addEventListener("click", () => sendCommand("talk"));
     } else if (res.action && res.action.action === "look") {
-      $("room-npc").innerHTML = '<span class="faint-italic">Nobody here</span>';
+      $("room-npc").innerHTML = '<span class="faint-ink">Nobody here</span>';
     }
 
-    // Sensory details from look
-    if (res.sound) $("sensory-sound-text").textContent = res.sound;
-    if (res.lighting) $("sensory-lighting-text").textContent = res.lighting;
+    // Sensory details & dynamic prose from look/move
+    if (res.description && $("room-prose-description")) {
+      $("room-prose-description").textContent = res.description;
+    }
+    if (res.sound && $("sensory-sound-text")) {
+      $("sensory-sound-text").textContent = res.sound;
+    }
+    if (res.lighting && $("sensory-lighting-text")) {
+      $("sensory-lighting-text").textContent = res.lighting;
+    }
   });
 }
 
@@ -399,7 +424,7 @@ function updateAdaptiveSuggestions(state) {
   const addChip = (text, cmd) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "rpg-chip";
+    btn.className = "parchment-suggestion-chip";
     btn.textContent = text;
     btn.dataset.command = cmd;
     btn.addEventListener("click", () => sendCommand(cmd));
@@ -466,22 +491,24 @@ function updateHistory(actionResults) {
     const label = target ? `${actionName} (${target})` : actionName;
 
     const li = document.createElement("li");
-    li.className = "deed-row";
+    li.className = "deed-ink-row";
 
     const textSpan = document.createElement("span");
-    textSpan.className = "deed-label";
+    textSpan.className = "deed-text";
     textSpan.textContent = label;
 
     const badge = document.createElement("span");
-    badge.className = entry.success ? "badge-accepted-pill" : "badge-rejected-pill";
+    badge.className = `deed-badge ${entry.success ? "badge-ok" : "badge-err"}`;
     badge.textContent = entry.success ? "ACCEPTED" : "REJECTED";
 
     li.appendChild(textSpan);
     li.appendChild(badge);
 
-    if (historyList.children.length === 1 && historyList.children[0].classList.contains("deeds-empty-state")) {
-      historyList.replaceChildren();
+    const emptyChild = historyList.querySelector(".faint-ink");
+    if (emptyChild) {
+      historyList.removeChild(emptyChild);
     }
+
     historyList.prepend(li);
     while (historyList.children.length > 10) {
       historyList.removeChild(historyList.lastChild);
@@ -509,7 +536,7 @@ function updateDebug(command, actions, state) {
     const div = document.createElement("div");
     div.style.marginBottom = "4px";
     const statusText = res.success ? "✓ ACCEPTED" : "✗ REJECTED";
-    const color = res.success ? "#34d399" : "#f87171";
+    const color = res.success ? "#166534" : "#991b1b";
     div.innerHTML = `<strong style="color: ${color}">[${i + 1}] ${statusText}</strong>: ${res.message || ""}`;
     statusContainer.appendChild(div);
   });
@@ -540,7 +567,7 @@ function closeModals() {
 async function startNewGame() {
   closeModals();
   $("ai-loading").classList.remove("hidden");
-  $("loading-msg").textContent = "Creating a fresh adventure in the Lost Kingdom...";
+  $("loading-msg").textContent = "Weaving a fresh journey in the chronicle...";
 
   try {
     const res = await fetch(`${API}/new`, { method: "POST" });
@@ -552,13 +579,13 @@ async function startNewGame() {
 
     // Reset UI
     $("story").replaceChildren();
-    $("history").innerHTML = '<li class="deeds-empty-state">No deeds recorded yet</li>';
+    $("history").innerHTML = '<li class="faint-ink">No deeds recorded yet</li>';
     lastRenderedEntry = null;
 
     updateState(data.state);
     appendJournalEntry(
       "",
-      "You awaken upon the time-worn stones of the Quiet Village in the Lost Kingdom. The air smells of sweet pine and woodsmoke. Whispers of the ancient Golden Crown stir within your heart."
+      "You awaken upon the time-worn flagstones of the Quiet Village. The morning mist carries the scent of mountain pine and peat smoke. Whispers of the ancient Golden Crown stir within your heart."
     );
 
     // Look around automatically
@@ -591,7 +618,7 @@ async function loadExistingSession(id) {
     sessionId = data.session_id;
     $("continue-game").classList.remove("hidden");
     updateState(data.state);
-    appendJournalEntry("", "Your chronicled journey has been restored. Survey your surroundings or forge onward.");
+    appendJournalEntry("", "Your chronicled journey has been restored from parchment. Survey your surroundings or forge onward.");
     await sendCommand("look around");
   } catch (err) {
     console.warn("Could not resume session:", err);
@@ -608,7 +635,7 @@ async function sendCommand(commandText) {
   if (!command) return;
 
   if (!sessionId) {
-    appendJournalEntry("", "Click 'New Game' above to begin your quest.");
+    appendJournalEntry("", "Click 'New Journey' above to begin your quest.");
     return;
   }
 
@@ -616,7 +643,7 @@ async function sendCommand(commandText) {
   isProcessing = true;
   $("send-command").disabled = true;
   $("ai-loading").classList.remove("hidden");
-  $("loading-msg").textContent = "The Game Master is weaving your fate...";
+  $("loading-msg").textContent = "The Chronicler records your deed...";
 
   try {
     const res = await fetch(`${API}/turn`, {
@@ -632,7 +659,7 @@ async function sendCommand(commandText) {
       localStorage.removeItem("gameSessionId");
       sessionId = null;
       $("session-badge").classList.add("hidden");
-      throw new Error("Your session was not found. Please click 'New Game' to restart.");
+      throw new Error("Your session was not found. Please click 'New Journey' to restart.");
     }
 
     if (!res.ok) {
