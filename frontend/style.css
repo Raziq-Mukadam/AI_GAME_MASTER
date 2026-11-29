@@ -59,6 +59,26 @@ body.parchment-desk-theme {
   padding: 30px 15px 50px 15px;
 }
 
+/* Antique Manuscript Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #150c07;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5c351f;
+  border-radius: 4px;
+  border: 1px solid #8c6333;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8c6333;
+}
+
 /* Desk Wood Surface Background */
 .desk-wood-bg {
   position: fixed;
@@ -280,6 +300,16 @@ body.parchment-desk-theme {
   color: var(--ink-faint);
 }
 
+.voice-toggle-btn.voice-speaking {
+  border-color: #fde047;
+  animation: voicePulse 1.2s infinite alternate ease-in-out;
+}
+
+@keyframes voicePulse {
+  0% { box-shadow: 0 0 6px rgba(212, 152, 46, 0.4); transform: scale(1); }
+  100% { box-shadow: 0 0 16px rgba(234, 179, 8, 0.85); transform: scale(1.03); }
+}
+
 .voice-replay-btn {
   background: rgba(255, 255, 255, 0.45);
   border: 1px solid rgba(138, 98, 48, 0.35);
@@ -423,7 +453,7 @@ body.parchment-desk-theme {
 .health-section {
   flex-direction: column;
   align-items: stretch;
-  gap: 4px;
+  gap: 5px;
 }
 
 .health-meta-line {
@@ -434,25 +464,37 @@ body.parchment-desk-theme {
 
 .ink-health-num {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--ink-red);
+  letter-spacing: 0.5px;
 }
 
 .parchment-meter-track {
   width: 100%;
-  height: 7px;
-  background: rgba(82, 55, 25, 0.3);
-  border-radius: 3px;
+  height: 9px;
+  background: rgba(45, 22, 10, 0.45);
+  border-radius: 4px;
   overflow: hidden;
-  border: 1px solid rgba(82, 55, 25, 0.4);
+  border: 1px solid #8c6333;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .parchment-meter-fill {
   height: 100%;
-  background: linear-gradient(90deg, #c53030 0%, #2f855a 100%);
-  border-radius: 3px;
-  transition: width 0.3s;
+  background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+  border-radius: 4px;
+  transition: width 0.4s ease, background 0.4s ease;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.4);
+}
+
+.health-pulse-danger {
+  animation: pulseDanger 1.2s infinite alternate ease-in-out;
+}
+
+@keyframes pulseDanger {
+  0% { box-shadow: 0 0 4px #dc2626; }
+  100% { box-shadow: 0 0 12px #ef4444; }
 }
 
 /* Coin Medallion Display */
@@ -464,16 +506,22 @@ body.parchment-desk-theme {
   display: flex;
   align-items: center;
   gap: 6px;
+  background: rgba(254, 240, 138, 0.25);
+  border: 1px solid rgba(202, 138, 4, 0.4);
+  padding: 2px 8px;
+  border-radius: 12px;
 }
 
 .coin-disc {
-  font-size: 16px;
+  font-size: 15px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
 }
 
 .coin-num {
   font-family: var(--font-serif);
-  font-size: 14px;
-  color: #854d0e;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #78350f;
 }
 
 .turn-num {
@@ -647,48 +695,56 @@ body.parchment-desk-theme {
 .ribbon-scroll-wrapper {
   display: flex;
   justify-content: center;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .scroll-ribbon-banner {
   position: relative;
-  background: linear-gradient(180deg, #fbf2de 0%, #ecd6ad 60%, #e0c293 100%);
-  border: 1px solid #9c7546;
-  border-left: none;
-  border-right: none;
-  padding: 10px 48px;
-  box-shadow: 0 4px 10px rgba(82, 55, 25, 0.25);
-  display: inline-block;
-  min-width: 320px;
+  background: linear-gradient(180deg, #fdf8ed 0%, #f4e3c1 50%, #e2c694 100%);
+  border-top: 1px solid #9c7546;
+  border-bottom: 1px solid #9c7546;
+  padding: 8px 36px;
+  box-shadow: 0 4px 12px rgba(82, 55, 25, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 340px;
   text-align: center;
+}
+
+.ribbon-star-flourish {
+  color: var(--ink-gold-bright);
+  font-size: 14px;
 }
 
 .ribbon-title {
   font-family: var(--font-serif);
   font-size: 22px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   color: var(--ink-primary);
-  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.6);
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .ribbon-fold-left, .ribbon-fold-right {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 22px;
+  width: 26px;
   background: linear-gradient(180deg, #ecd6ad 0%, #caa46e 100%);
-  border: 1px solid #9c7546;
+  border-top: 1px solid #9c7546;
+  border-bottom: 1px solid #9c7546;
 }
 
 .ribbon-fold-left {
-  left: -22px;
-  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  left: -26px;
+  clip-path: polygon(100% 0, 0 0, 45% 50%, 0 100%, 100% 100%);
 }
 
 .ribbon-fold-right {
-  right: -22px;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  right: -26px;
+  clip-path: polygon(0 0, 100% 0, 55% 50%, 100% 100%, 0 100%);
 }
 
 /* Scene Description & Hand-Etched Engraving Frame */
@@ -740,16 +796,16 @@ body.parchment-desk-theme {
   aspect-ratio: 4 / 3;
   border-radius: 4px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(82, 55, 25, 0.25);
-  border: 1px solid #b89565;
-  background: #ecd5aa;
+  background: transparent;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 98%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 98%);
 }
 
 .parchment-engraving-art {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: sepia(0.65) contrast(1.1) brightness(0.92);
+  filter: sepia(0.7) contrast(1.15) brightness(0.9);
   mix-blend-mode: multiply;
   display: block;
   transition: opacity 0.4s ease;
@@ -1052,14 +1108,33 @@ body.parchment-desk-theme {
 }
 
 /* ==========================================================================
-   POSSESSIONS & INVENTORY TOKENS TRAY (MATCHING IMAGE REFERENCE)
+   POSSESSIONS & REWARDS TOKENS TRAY (MATCHING IMAGE REFERENCE)
    ========================================================================== */
 .possessions-rewards-panel {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  border-top: 1px solid rgba(138, 98, 48, 0.3);
+  border-top: 1px solid rgba(138, 98, 48, 0.35);
   padding-top: 14px;
+}
+
+.rewards-header-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rewards-compass-flourish {
+  color: var(--ink-gold-bright);
+  font-size: 15px;
+}
+
+.rewards-tray-recess {
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid #bfa070;
+  box-shadow: inset 0 2px 6px rgba(82, 55, 25, 0.12), 0 1px 0 rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  padding: 12px 16px;
 }
 
 .inventory-tokens-tray {
@@ -1069,13 +1144,13 @@ body.parchment-desk-theme {
   gap: 12px;
 }
 
-/* Individual Inventory Token (Coin, Gem, Medallion, Tome, Key) */
+/* Individual Inventory Token Card */
 .inventory-token-card {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.4);
-  border: 1px solid rgba(138, 98, 48, 0.35);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(138, 98, 48, 0.38);
   border-radius: var(--radius-sm);
   padding: 6px 12px;
   box-shadow: 0 1px 4px rgba(82, 55, 25, 0.1);
@@ -1086,14 +1161,46 @@ body.parchment-desk-theme {
   background: #ffffff;
   border-color: var(--ink-gold-bright);
   transform: translateY(-2px);
-  box-shadow: 0 3px 8px rgba(82, 55, 25, 0.2);
+  box-shadow: 0 4px 10px rgba(82, 55, 25, 0.2);
 }
 
-.token-icon-wrap {
-  font-size: 22px;
+.token-disc-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 18px;
+  border: 1px solid #c99c4c;
+  background: radial-gradient(circle at 35% 35%, #fffbeb 0%, #fde68a 60%, #d97706 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.token-disc-wrap.disc-gem {
+  border-color: #a855f7;
+  background: radial-gradient(circle at 35% 35%, #faf5ff 0%, #d8b4fe 60%, #7e22ce 100%);
+}
+
+.token-disc-wrap.disc-potion {
+  border-color: #ef4444;
+  background: radial-gradient(circle at 35% 35%, #fff1f2 0%, #fca5a5 60%, #991b1b 100%);
+}
+
+.token-disc-wrap.disc-salve {
+  border-color: #22c55e;
+  background: radial-gradient(circle at 35% 35%, #f0fdf4 0%, #86efac 60%, #15803d 100%);
+}
+
+.token-disc-wrap.disc-amulet {
+  border-color: #38bdf8;
+  background: radial-gradient(circle at 35% 35%, #f0f9ff 0%, #7dd3fc 60%, #0369a1 100%);
+}
+
+.token-disc-wrap.disc-shield {
+  border-color: #94a3b8;
+  background: radial-gradient(circle at 35% 35%, #f8fafc 0%, #cbd5e1 60%, #475569 100%);
 }
 
 .token-meta {
@@ -1110,14 +1217,14 @@ body.parchment-desk-theme {
 
 .token-qty {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--ink-faint);
 }
 
 .token-action-btn {
-  background: rgba(138, 98, 48, 0.15);
-  border: 1px solid rgba(138, 98, 48, 0.4);
-  color: var(--ink-secondary);
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+  border: 1px solid #d97706;
+  color: #78350f;
   font-family: var(--font-serif);
   font-size: 11px;
   font-weight: 700;
@@ -1128,9 +1235,9 @@ body.parchment-desk-theme {
 }
 
 .token-action-btn:hover {
-  background: var(--ink-gold-bright);
-  color: #fff;
-  border-color: var(--ink-gold-bright);
+  background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+  color: #451a03;
+  transform: translateY(-1px);
 }
 
 .inventory-empty-note {

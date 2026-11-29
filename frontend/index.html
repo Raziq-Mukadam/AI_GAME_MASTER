@@ -182,7 +182,9 @@
         <div class="ribbon-scroll-wrapper">
           <div class="scroll-ribbon-banner">
             <span class="ribbon-fold-left"></span>
+            <span class="ribbon-star-flourish">✦</span>
             <h2 id="room-display-name" class="ribbon-title">Quiet Village</h2>
+            <span class="ribbon-star-flourish">✦</span>
             <span class="ribbon-fold-right"></span>
           </div>
         </div>
@@ -263,15 +265,20 @@
 
         <!-- Possessions & Rewards (Inventory Tokens Bar) -->
         <div class="possessions-rewards-panel">
-          <h3 class="parchment-block-heading">
-            <span class="heading-star">✦</span> Possessions &amp; Relics (<span id="inventory-count">0 items</span>)
-          </h3>
-          <ul id="inventory" class="inventory-tokens-tray">
-            <li class="inventory-empty-note">
-              <span class="empty-tray-icon">👝</span>
-              <p>Your pack carries no relics</p>
-            </li>
-          </ul>
+          <div class="rewards-header-wrap">
+            <span class="rewards-compass-flourish">❖</span>
+            <h3 class="parchment-block-heading">
+              Possessions &amp; Rewards (<span id="inventory-count">0 items</span>)
+            </h3>
+          </div>
+          <div class="rewards-tray-recess">
+            <ul id="inventory" class="inventory-tokens-tray">
+              <li class="inventory-empty-note">
+                <span class="empty-tray-icon">👝</span>
+                <p>Your pack carries no relics</p>
+              </li>
+            </ul>
+          </div>
         </div>
       </main>
     </div>

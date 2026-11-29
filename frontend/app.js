@@ -215,6 +215,16 @@ const NarratorVoice = {
       utterance.rate = 0.92;
       utterance.volume = 1.0;
 
+      utterance.onstart = () => {
+        if ($("voice-toggle")) $("voice-toggle").classList.add("voice-speaking");
+      };
+      utterance.onend = () => {
+        if ($("voice-toggle")) $("voice-toggle").classList.remove("voice-speaking");
+      };
+      utterance.onerror = () => {
+        if ($("voice-toggle")) $("voice-toggle").classList.remove("voice-speaking");
+      };
+
       window.speechSynthesis.speak(utterance);
     } catch (err) {
       console.warn("Voice narration error:", err);
@@ -379,12 +389,15 @@ function updateState(state) {
   const pct = Math.max(0, Math.min(100, (health / maxHealth) * 100));
   const healthBar = $("health-bar");
   healthBar.style.width = `${pct}%`;
-  if (pct < 30) {
+  if (pct < 35) {
     healthBar.style.background = "linear-gradient(90deg, #dc2626, #b91c1c)";
-  } else if (pct < 60) {
+    healthBar.classList.add("health-pulse-danger");
+  } else if (pct < 65) {
     healthBar.style.background = "linear-gradient(90deg, #d97706, #b45309)";
+    healthBar.classList.remove("health-pulse-danger");
   } else {
     healthBar.style.background = "linear-gradient(90deg, #059669, #047857)";
+    healthBar.classList.remove("health-pulse-danger");
   }
 
   // Coins & Turns
@@ -441,10 +454,16 @@ function renderInventory(items) {
     const li = document.createElement("li");
     li.className = "inventory-token-card";
 
-    const iconSpan = document.createElement("span");
-    iconSpan.className = "token-icon-wrap";
-    iconSpan.textContent = ITEM_ICONS[itemId] || "📦";
-    li.appendChild(iconSpan);
+    const discSpan = document.createElement("span");
+    let discType = "token-disc-wrap";
+    if (itemId.includes("gem")) discType += " disc-gem";
+    else if (itemId.includes("potion")) discType += " disc-potion";
+    else if (itemId.includes("salve")) discType += " disc-salve";
+    else if (itemId.includes("amulet")) discType += " disc-amulet";
+    else if (itemId.includes("shield")) discType += " disc-shield";
+    discSpan.className = discType;
+    discSpan.textContent = ITEM_ICONS[itemId] || "📦";
+    li.appendChild(discSpan);
 
     const metaDiv = document.createElement("div");
     metaDiv.className = "token-meta";
