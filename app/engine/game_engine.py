@@ -204,6 +204,17 @@ def execute_action(state: GameState, action: GameAction) -> dict:
         else:
             desc = room["description"]
 
+        # If in shop, append chalk trade board of available wares and prices
+        if state.current_room == "shop":
+            shop_items = world.get("shop", {}).get("items", {})
+            wares_strs = [
+                f"{world['items'][i]['name']} ({p} coins)"
+                for i, p in shop_items.items()
+                if i in world.get("items", {})
+            ]
+            if wares_strs:
+                desc = f"{desc} On the timber counter, a chalk trade board lists available wares: {', '.join(wares_strs)}."
+
         visible_items = [
             world["items"][item_id]["name"]
             for item_id, location in state.item_locations.items()
@@ -547,6 +558,17 @@ def execute_action(state: GameState, action: GameAction) -> dict:
             }
 
         if target_id is None or target_id not in shop_items:
+            norm_target = normalize_name(action.target or "")
+            if not norm_target or norm_target in ["wares", "items", "goods", "stock", "menu", "something"]:
+                wares_strs = [
+                    f"{world['items'][i]['name']} ({p} coins)"
+                    for i, p in shop_items.items()
+                    if i in world.get("items", {})
+                ]
+                return {
+                    "success": False,
+                    "message": f"Barnaby points to the trade board: 'Here is what I have in stock: {', '.join(wares_strs)}.' Please specify what you wish to buy (e.g. 'buy health potion').",
+                }
             return {
                 "success": False,
                 "message": "The shopkeeper doesn't sell that item.",

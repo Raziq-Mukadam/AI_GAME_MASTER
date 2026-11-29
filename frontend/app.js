@@ -475,18 +475,43 @@ function renderInventory(items) {
 }
 
 /**
- * Render ground items in current room
+ * Render ground items or shop wares in current room
  */
 function renderGroundItems(state) {
   const container = $("room-items");
   container.replaceChildren();
+
+  const subhead = $("room-items-subhead");
+  const currentRoom = state ? state.current_room : "village";
+
+  // If inside the shop, show Barnaby's wares ledger with prices and one-click buy buttons
+  if (currentRoom === "shop") {
+    if (subhead) subhead.textContent = "BARNABY'S WARES (FOR SALE)";
+    const shopWares = [
+      { id: "health_potion", name: "Health Potion", icon: "🧪", price: 10 },
+      { id: "herbal_salve", name: "Herbal Salve", icon: "🌿", price: 5 },
+      { id: "torch", name: "Torch", icon: "🔥", price: 5 },
+      { id: "old_map", name: "Old Map", icon: "📜", price: 4 },
+    ];
+    shopWares.forEach((w) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "parchment-ground-chip";
+      btn.textContent = `💰 ${w.icon} Buy ${w.name} (${w.price}g)`;
+      btn.title = `Purchase ${w.name} for ${w.price} coins`;
+      btn.addEventListener("click", () => sendCommand(`buy ${w.id.replace(/_/g, " ")}`));
+      container.appendChild(btn);
+    });
+    return;
+  }
+
+  if (subhead) subhead.textContent = "GROUND RELICS";
 
   if (!state || !state.item_locations) {
     container.innerHTML = '<span class="faint-ink">No items on ground</span>';
     return;
   }
 
-  const currentRoom = state.current_room;
   const itemsInRoom = Object.entries(state.item_locations)
     .filter(([_, loc]) => loc === currentRoom)
     .map(([itemId]) => itemId);
@@ -583,8 +608,11 @@ function updateAdaptiveSuggestions(state) {
 
   // Contextual actions per room
   if (room === "shop") {
-    addChip("💬 Talk to Shopkeeper", "talk to shopkeeper");
-    addChip("💰 Buy Health Potion (10g)", "buy health potion");
+    addChip("💬 Talk to Barnaby", "talk to shopkeeper");
+    addChip("🧪 Buy Health Potion (10g)", "buy health potion");
+    addChip("🌿 Buy Herbal Salve (5g)", "buy herbal salve");
+    addChip("🔥 Buy Torch (5g)", "buy torch");
+    addChip("📜 Buy Old Map (4g)", "buy old map");
     addChip("⬅️ Go West (Village)", "go west");
   } else if (room === "ancient_library") {
     addChip("💬 Talk to Master Eldrin", "talk to scholar");

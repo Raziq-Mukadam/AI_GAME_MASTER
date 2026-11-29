@@ -51,7 +51,7 @@ rooms:
     npc:
       id: "shopkeeper"
       name: "Barnaby the Shopkeeper"
-      dialogue: "Well met, traveler! Come by the fire and rest your boots. I've traversed every crag and hollow of this valley. Whether you need an invigorating brew or sturdy torches for the gloom, Barnaby's goods never fail. Take your time, friend!"
+      dialogue: "Well met, traveler! Come by the fire and rest your boots. Here is what I have on the trade board today:\n• Health Potion (10 coins) — Restores 30 HP\n• Herbal Salve (5 coins) — Restores 15 HP\n• Sturdy Torch (5 coins) — Lights dark caverns & prevents mine cave-ins\n• Old Map (4 coins) — Outlines paths across the valley\nTell me what you'd like to buy, or bring me goods to sell!"
 
   abandoned_mine:
     name: "Abandoned Mine"
