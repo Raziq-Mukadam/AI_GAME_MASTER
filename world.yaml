@@ -1,0 +1,278 @@
+game:
+  title: "The Lost Kingdom"
+  starting_room: "village"
+  starting_health: 100
+  starting_coins: 20
+  max_health: 100
+
+rooms:
+  village:
+    name: "Quiet Village"
+    description: "A tranquil hamlet nestled in the shadow of mist-shrouded hills. Stone cottages line a cobblestone path leading north toward the wildwoods and east to a bustling general store."
+    sound: "Distant mountain streams murmur gently, and the soft rustle of thatched eaves stirs in the breeze."
+    lighting: "Warm amber light filters through diamond-paned cottage windows onto the worn grey stones."
+    atmosphere: "The comforting fragrance of birchwood hearthfires and wild mountain clover fills the air."
+    look_variations:
+      - "A tranquil hamlet nestled in the shadow of mist-shrouded hills. Stone cottages line a cobblestone path leading north toward the wildwoods and east to a bustling general store."
+      - "Lanterns swing gently on wrought-iron hooks outside the stone cottages. The northern path leads toward the shadowy forest, while the shop's warm window glows to the east."
+      - "Smoke curls lazily from stone chimneys into the crisp mountain air. The cobblestones beneath your boots are worn smooth by generations of peaceful villagers."
+    exits:
+      north: forest
+      east: shop
+
+  forest:
+    name: "Dark Forest"
+    description: "Gnarled pine trees tower overhead, blotting out the sun in a canopy of gloom. A chilly breeze rustles through the brambles. To the south lies the village, east opens into an abandoned mine, west leads toward the stone pillars of an ancient library, and north stands a locked wrought-iron castle gate."
+    sound: "The eerie hoot of a night owl and the brittle snap of dry twigs beneath the pine canopy."
+    lighting: "Pale shafts of silvery mist pierce the dense canopy, casting twisted shadows along the forest floor."
+    atmosphere: "A damp chill hangs heavy, scented with damp pine needles, lichen, and ancient decay."
+    look_variations:
+      - "Gnarled pine trees tower overhead, blotting out the sun in a canopy of gloom. A chilly breeze rustles through the brambles. To the south lies the village, east opens into an abandoned mine, west leads toward the stone pillars of an ancient library, and north stands a locked wrought-iron castle gate."
+      - "Thick fog coils like serpents around the moss-crusted tree trunks. To the north, the menacing silhouette of the castle gate looms behind twisted briars."
+      - "The dark forest holds its breath. Fallen needles muffle your footsteps as shadows lengthen across the narrow trails leading west to the library and east to the mine."
+    exits:
+      south: village
+      north: castle_gate
+      east: abandoned_mine
+      west: ancient_library
+
+  shop:
+    name: "Village Shop"
+    description: "Shelves lined with glass vials, dried herbs, lanterns, and exploration gear fill this cozy shop. Barnaby the shopkeeper stands behind a polished timber counter, welcoming travelers."
+    sound: "A cheerful brass bell tinkles over the oak door, accompanied by the gentle bubbling of an herb kettle."
+    lighting: "Cozy illumination from hanging brass lamps reflects off colorful rows of glass tincture bottles."
+    atmosphere: "A comforting blend of dried lavender, cedar shavings, beeswax, and aromatic spices."
+    look_variations:
+      - "Shelves lined with glass vials, dried herbs, lanterns, and exploration gear fill this cozy shop. Barnaby the shopkeeper stands behind a polished timber counter, welcoming travelers."
+      - "Glass flasks shimmer in shades of ruby and emerald upon the sturdy shelves. Barnaby leans comfortably against the wooden counter, polishing a glass scale."
+      - "Every corner of the trading post is packed with wilderness essentials—from coiled rope and lanterns to rare healing brews."
+    exits:
+      west: village
+    npc:
+      id: "shopkeeper"
+      name: "Barnaby the Shopkeeper"
+      dialogue: "Well met, traveler! Come by the fire and rest your boots. Here is what I have on the trade board today:\n• Health Potion (10 coins) — Restores 30 HP\n• Herbal Salve (5 coins) — Restores 15 HP\n• Sturdy Torch (5 coins) — Lights dark caverns & prevents mine cave-ins\n• Old Map (4 coins) — Outlines paths across the valley\nTell me what you'd like to buy, or bring me goods to sell!"
+
+  abandoned_mine:
+    name: "Abandoned Mine"
+    description: "Cold subterranean air wafts from cracked timber supports and discarded ore carts. Mineral veins glitter faintly in the shadows. The only way out is west, back toward the dark forest."
+    sound: "Drip... drip... water echoes rhythmically from deep fissures in the bedrock."
+    lighting: "Sparse, glittering phosphorescence from raw crystal veins gleams faintly in the pitch darkness."
+    atmosphere: "Stagnant, cool subterranean air smelling of damp limestone, iron dust, and ancient rock."
+    look_variations:
+      - "Cold subterranean air wafts from cracked timber supports and discarded ore carts. Mineral veins glitter faintly in the shadows. The only way out is west, back toward the dark forest."
+      - "Heavy oak support beams groan under the weight of the mountain above. Rusted iron cart rails disappear into the shadowed depths."
+      - "A crystalline sheen coats the cave walls. Discarded pickaxes and broken timber tell tales of miners who fled long ago."
+    exits:
+      west: forest
+
+  ancient_library:
+    name: "Ancient Library"
+    description: "Towering oak bookshelves reach toward vaulted stone ceilings, heavy with centuries of forgotten lore, dusty scrolls, and star charts. Master Eldrin the archivist peers through spectacles from a reading desk. To the east is the dark forest, and to the north lies a sealed runic doorway leading into an underground sanctuary."
+    sound: "The whisper of turning parchment and the faint hum of ancient warding runes."
+    lighting: "Dust motes dance in majestic beams of amber light streaming down through arched clerestory windows."
+    atmosphere: "The scholarly perfume of aged calfskin vellum, candle wax, oak gall ink, and dried lavender."
+    look_variations:
+      - "Towering oak bookshelves reach toward vaulted stone ceilings, heavy with centuries of forgotten lore, dusty scrolls, and star charts. Master Eldrin the archivist peers through spectacles from a reading desk. To the east is the dark forest, and to the north lies a sealed runic doorway leading into an underground sanctuary."
+      - "Spiraling wooden staircases climb toward galleries of leather-bound grimoires. At the northern wall, celestial runes faintly pulse upon a sealed stone doorway."
+      - "Centuries of royal wisdom reside in silent dignity upon these shelves. Master Eldrin adjusts his brass astrolabe, watching your movements with keen, knowing eyes."
+    exits:
+      east: forest
+      north: underground_sanctuary
+    npc:
+      id: "scholar"
+      name: "Master Eldrin the Archivist"
+      dialogue: "Ah... the dust stirs once more. Welcome, seeker of lost truths. The royal annals speak of a calamity that fell when the Golden Crown was taken from the throne. Tread carefully: the celestial door to the north requires the consecrated Silver Key, while the castle gate north of the forest yields only to the iron key. Seek wisdom before strength."
+
+  castle_gate:
+    name: "Castle Gate"
+    description: "A monumental courtyard situated before the ruined citadel. Weathered statues of ancient kings keep silent vigil over the portcullis. To the south lies the dark forest, and to the north lies the arched entrance to the grand Throne Room."
+    sound: "The mournful whistle of wind through cracked battlements and the fluttering of tattered royal pennants."
+    lighting: "Dramatic stormlight casts long, austere shadows across the cracked flagstones of the courtyard."
+    atmosphere: "Cold mountain air carrying the mineral tang of old masonry, rusted iron, and mountain storms."
+    look_variations:
+      - "A monumental courtyard situated before the ruined citadel. Weathered statues of ancient kings keep silent vigil over the portcullis. To the south lies the dark forest, and to the north lies the arched entrance to the grand Throne Room."
+      - "Towering ramparts loom against the overcast sky. Stone gargoyles look down from battlements, their carved visages worn smooth by centuries of driving rain."
+      - "The threshold of the old kingdom's seat of power. Massive stone archways lead north into the royal halls, while the dark forest lies south."
+    exits:
+      south: forest
+      north: throne_room
+
+  throne_room:
+    name: "Throne Room"
+    description: "Faded royal tapestries hang from crumbling marble pillars. Sunlight pierces stained glass windows, illuminating a gilded dais where the sovereign of the lost kingdom once held court. South leads back to the castle gate."
+    sound: "Solemn silence, broken only by the occasional flutter of birds nesting in the high stone vaulting."
+    lighting: "Brilliant shafts of kaleidoscopic light beam down from stained glass rose windows, illuminating golden flecks in the marble floor."
+    atmosphere: "An awe-inspiring air of faded majesty, regal incense, and ancient royal splendor."
+    look_variations:
+      - "Faded royal tapestries hang from crumbling marble pillars. Sunlight pierces stained glass windows, illuminating a gilded dais where the sovereign of the lost kingdom once held court. South leads back to the castle gate."
+      - "Carved lions flank the marble steps leading up to the gilded throne. Rich crimson carpets, though worn with age, still lead reverently toward the royal seat."
+      - "The heart of the Lost Kingdom. Silence reigns in this majestic hall where kings once decreed peace and justice across the valley."
+    exits:
+      south: castle_gate
+
+  underground_sanctuary:
+    name: "Underground Sanctuary"
+    description: "A serene subterranean cavern lit by bioluminescent moss and clear underground springs. An ancient altar stands at the center, radiating mystical tranquility. To the south is the runic door leading back to the library."
+    sound: "The melodic, crystalline chime of subterranean waterfalls cascading into still, glowing pools."
+    lighting: "Bioluminescent teal and azure moss bathes the cavern in an ethereal, soothing glow."
+    atmosphere: "Pure, revitalizing moisture smelling of clean spring water, ozone, and living stone."
+    look_variations:
+      - "A serene subterranean cavern lit by bioluminescent moss and clear underground springs. An ancient altar stands at the center, radiating mystical tranquility. To the south is the runic door leading back to the library."
+      - "Luminescent fungi outline the sacred cavern in constellations of cool blue light. Clear mountain waters lap peacefully against the base of the central altar."
+      - "A sanctuary touched by ancient blessings. The gentle underground pool reflects radiant light like a mirror of liquid sapphires."
+    exits:
+      south: ancient_library
+    npc:
+      id: "hermit"
+      name: "Keeper Oakhaven"
+      dialogue: "Peace be upon your weary spirit, traveler. For three hundred years I have tended these living waters and the sacred runes of the First Kings. The cavern breathes with ancient memory. Drink deep of its clarity, and let the relics of this sanctuary bolster your heart for the trials ahead."
+
+items:
+  rusty_key:
+    name: "Rusty Key"
+    description: "An old heavy iron key coated in rust. It looks sturdy enough to unlock the Castle Gate."
+    starting_room: "forest"
+    type: "key"
+
+  silver_key:
+    name: "Silver Key"
+    description: "An ornate silver key engraved with ancient celestial runes. It matches the lock on the sanctuary door."
+    starting_room: "ancient_library"
+    type: "key"
+
+  golden_crown:
+    name: "Golden Crown"
+    description: "The fabled lost crown of the kingdom, wrought in pure gold and set with sapphire stars. Returning this to the Quiet Village will bring peace and restore the realm."
+    starting_room: "throne_room"
+    type: "quest"
+
+  health_potion:
+    name: "Health Potion"
+    description: "A glass flask filled with a shimmering crimson draught that restores 30 health."
+    starting_room: "shop"
+    type: "healing"
+    heal_amount: 30
+    use_message: "You drink the Health Potion and feel invigorating warmth spread through your veins, restoring 30 health."
+
+  greater_healing_potion:
+    name: "Greater Healing Potion"
+    description: "A masterwork crystal vial of luminescent elixir that restores 60 health."
+    starting_room: "underground_sanctuary"
+    type: "healing"
+    heal_amount: 60
+    use_message: "You consume the Greater Healing Potion. Radiant magical energy surges through your body, restoring 60 health."
+
+  herbal_salve:
+    name: "Herbal Salve"
+    description: "A tin of soothing forest herbs and tallow that gently heals 15 health."
+    starting_room: "forest"
+    type: "healing"
+    heal_amount: 15
+    use_message: "You apply the soothing herbal salve to your wounds, restoring 15 health."
+
+  old_map:
+    name: "Old Map"
+    description: "A parchment map outlining the village, forest, abandoned mine, castle gate, and the ancient library."
+    starting_room: "village"
+    type: "readable"
+    use_message: "You study the old parchment. It details the realm: The village sits at the heart, forest and mine to the north and east, castle beyond the forest gate, and library with sanctuary to the west."
+
+  torch:
+    name: "Torch"
+    description: "A wooden torch wrapped in pitch cloth. Useful for lighting dark caverns."
+    starting_room: "village"
+    type: "tool"
+    use_message: "You wave the torch. Its bright flame casts dancing amber shadows across the stone walls."
+
+  mining_pick:
+    name: "Mining Pick"
+    description: "A heavy steel pickaxe previously used by miners in the depths."
+    starting_room: "abandoned_mine"
+    type: "tool"
+    use_message: "You strike the ground with the pickaxe, kicking up sparks and chipping loose stone."
+
+  ancient_tome:
+    name: "Ancient Tome"
+    description: "A leather-bound grimoire inscribed in high celestial script detailing the kingdom's history."
+    starting_room: "ancient_library"
+    type: "readable"
+    use_message: "You read the ancient pages: 'He who retrieves the Crown of the First King and returns it safely to the village shall restore the realm to everlasting peace.'"
+
+  glowing_gem:
+    name: "Glowing Gem"
+    description: "A radiant cut gemstone extracted from deep bedrock. It glimmers with inner light."
+    starting_room: "abandoned_mine"
+    type: "valuable"
+    use_message: "You hold the glowing gem up to the light. It sparkles with dazzling prismatic hues."
+
+  iron_shield:
+    name: "Iron Shield"
+    description: "A reinforced vanguard shield bearing the crest of the royal knights."
+    starting_room: "castle_gate"
+    type: "tool"
+    use_message: "You hoist the iron shield, feeling solidly protected against whatever dangers may lurk ahead."
+
+  sacred_amulet:
+    name: "Sacred Amulet"
+    description: "A holy silver talisman blessed by the keepers of the underground sanctuary."
+    starting_room: "underground_sanctuary"
+    type: "valuable"
+    use_message: "You grasp the sacred amulet. A wave of profound calm and clarity washes over you."
+
+locked_doors:
+  - id: "castle_gate_door"
+    from: "forest"
+    direction: "north"
+    to: "castle_gate"
+    key: "rusty_key"
+    name: "Castle Gate"
+    lock_message: "The heavy wrought-iron castle gate is locked tight with a rusted chain. You need a key."
+    unlock_message: "You insert the Rusty Key into the weathered lock. With a heavy clunk, the castle gate swings open."
+
+  - id: "sanctuary_door"
+    from: "ancient_library"
+    direction: "north"
+    to: "underground_sanctuary"
+    key: "silver_key"
+    name: "Sanctuary Door"
+    lock_message: "A massive runic stone door blocks the passage down to the sanctuary. You need the Silver Key."
+    unlock_message: "The Silver Key turns smoothly in the celestial lock. The runic stone door grinds open, revealing the sanctuary."
+
+hazards:
+  - id: "forest_thorns"
+    name: "Poison Brambles"
+    room: "forest"
+    damage: 15
+    avoid_with: "iron_shield"
+    avoid_message: "Your Iron Shield deflects the sharp, venomous briars reaching out from the shadows."
+    trigger_message: "Vicious poisoned brambles lash across your boots and arms as you tread into the wildwoods, inflicting 15 damage! (An iron shield can ward off these briars)."
+
+  - id: "mine_cavein"
+    name: "Subterranean Cave-In"
+    room: "abandoned_mine"
+    damage: 20
+    avoid_with: "torch"
+    avoid_message: "Your lit Torch illuminates unstable overhead rock, allowing you to sidestep a falling ceiling collapse."
+    trigger_message: "In the pitch-black mine, jagged rocks and heavy shale crash down from the ceiling, striking you for 20 damage! (Carrying a torch would reveal the danger in advance)."
+
+  - id: "castle_shadow_curse"
+    name: "Citadel Specter"
+    room: "castle_gate"
+    damage: 25
+    avoid_with: "sacred_amulet"
+    avoid_message: "The Sacred Amulet pulses with brilliant celestial light, instantly repelling the spectral wraith guarding the citadel."
+    trigger_message: "A vengeful castle wraith shrieks from the high battlements, striking you with chilling ghostly claws for 25 damage! (A sacred amulet from the sanctuary would repel this specter)."
+
+shop:
+  room: "shop"
+  items:
+    health_potion: 10
+    herbal_salve: 5
+    torch: 5
+    old_map: 4
+
+win_condition:
+  item: "golden_crown"
+  room: "village"
+  description: "Collect the Golden Crown from the Throne Room and return it safely to the Quiet Village."

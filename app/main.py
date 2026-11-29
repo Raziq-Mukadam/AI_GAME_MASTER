@@ -21,6 +21,7 @@ app.include_router(router, prefix="/api")
 @app.get("/api/health")
 def health_check():
     return {
+        "ok": True,
         "status": "healthy",
         "service": "AI Game Master",
     }

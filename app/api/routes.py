@@ -19,6 +19,10 @@ from app.storage.session_store import (
 router = APIRouter()
 
 
+class NewGameRequest(BaseModel):
+    session_id: str | None = None
+
+
 class NewGameResponse(BaseModel):
     session_id: str
     state: dict[str, Any]
@@ -26,13 +30,15 @@ class NewGameResponse(BaseModel):
 
 class TurnRequest(BaseModel):
     session_id: str
-    command: str = Field(min_length=1, max_length=1000)
+    command: str | None = None
+    input: str | None = None
 
 
 class TurnResponse(BaseModel):
     session_id: str
     narration: str
     actions: list[dict[str, Any]]
+    needs_clarification: bool = False
     state: dict[str, Any]
 
 
@@ -48,14 +54,25 @@ class ReplayResponse(BaseModel):
 
 
 def state_to_dict(state) -> dict[str, Any]:
-    """Convert game state to JSON-compatible dictionary."""
-    return state.model_dump()
+    """Convert game state to JSON-compatible dictionary adhering to brief and frontend schemas."""
+    data = state.model_dump()
+    # Contract normalization: 'room' alias for current_room, 'status' string
+    data["room"] = state.current_room
+    if state.game_won:
+        data["status"] = "won"
+    elif state.game_over:
+        data["status"] = "lost"
+    else:
+        data["status"] = "playing"
+    if "flags" not in data:
+        data["flags"] = {}
+    return data
 
 
 @router.post("/new", response_model=NewGameResponse)
-def new_game():
+def new_game(request: NewGameRequest | None = None):
     """Start a new game with a persistent session."""
-    session_id = str(uuid.uuid4())
+    session_id = (request.session_id if request and request.session_id else None) or str(uuid.uuid4())
     state = create_session(session_id)
 
     return NewGameResponse(
@@ -107,15 +124,34 @@ def get_active_sessions(limit: int = 10):
 @router.post("/turn", response_model=TurnResponse)
 def take_turn(request: TurnRequest):
     """Process a player's natural-language command deterministically."""
+    # Accept either 'input' (Candidate Brief contract) or 'command' (frontend)
+    raw_command = request.input if request.input is not None else request.command
+    if not raw_command or not raw_command.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Missing player command or input.",
+        )
+
     state = get_session(request.session_id)
 
     if state is None:
         raise HTTPException(
             status_code=404,
-            detail="Game session not found. Start a new game.",
+            detail=f"Session '{request.session_id}' not found.",
         )
 
-    parsed_actions = parse_player_command(request.command)
+    # If game has already ended, do not execute further actions (Brief Section 8)
+    if state.game_over or state.game_won:
+        ended_narration = "The adventure has already ended. Begin a new quest to walk these lands once more."
+        return TurnResponse(
+            session_id=request.session_id,
+            narration=ended_narration,
+            actions=[],
+            needs_clarification=False,
+            state=state_to_dict(state),
+        )
+
+    parsed_actions = parse_player_command(raw_command)
 
     if not parsed_actions:
         narration = "I couldn't understand that command. Try phrasing it differently (e.g., 'look around', 'go north', 'take the key')."
@@ -123,7 +159,7 @@ def take_turn(request: TurnRequest):
         record_turn(
             session_id=request.session_id,
             turn_number=state.turn_count,
-            player_command=request.command,
+            player_command=raw_command,
             actions=[],
             narration=narration,
             state=state,
@@ -132,6 +168,7 @@ def take_turn(request: TurnRequest):
             session_id=request.session_id,
             narration=narration,
             actions=[],
+            needs_clarification=True,
             state=state_to_dict(state),
         )
 
@@ -140,8 +177,23 @@ def take_turn(request: TurnRequest):
     # Execute actions sequentially.
     for action in parsed_actions:
         result = execute_action(state, action)
+        
+        # Format contract action object: type, args, valid, reason
+        contract_args = {}
+        if action.target:
+            contract_args["item"] = action.target
+            contract_args["target"] = action.target
+        if action.direction:
+            contract_args["direction"] = action.direction
+        if action.quantity:
+            contract_args["quantity"] = action.quantity
+            
         action_results.append({
             "action": action.model_dump(),
+            "type": action.action,
+            "args": contract_args,
+            "valid": result.get("success", False),
+            "reason": None if result.get("success") else result.get("message"),
             **result,
         })
 
@@ -153,7 +205,7 @@ def take_turn(request: TurnRequest):
     save_session(state)
 
     narration = narrate_result(
-        player_command=request.command,
+        player_command=raw_command,
         action_results=action_results,
         game_state=state_to_dict(state),
     )
@@ -162,7 +214,7 @@ def take_turn(request: TurnRequest):
     record_turn(
         session_id=request.session_id,
         turn_number=state.turn_count,
-        player_command=request.command,
+        player_command=raw_command,
         actions=action_results,
         narration=narration,
         state=state,
@@ -172,5 +224,6 @@ def take_turn(request: TurnRequest):
         session_id=request.session_id,
         narration=narration,
         actions=action_results,
+        needs_clarification=False,
         state=state_to_dict(state),
     )
