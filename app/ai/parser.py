@@ -36,9 +36,8 @@ def parse_player_command(command: str) -> list[GameAction]:
         ],
         "stream": False,
         "format": "json",
-        "think": False,
         "options": {
-            "num_predict": 256,
+            "num_predict": 512,
             "temperature": 0.1,
         },
     }
@@ -47,7 +46,7 @@ def parse_player_command(command: str) -> list[GameAction]:
         response = requests.post(
             OLLAMA_URL,
             json=payload,
-            timeout=(2.0, 15.0),
+            timeout=(3.0, 60.0),
         )
         response.raise_for_status()
 
@@ -70,6 +69,13 @@ def parse_player_command(command: str) -> list[GameAction]:
         for action_data in raw_actions:
             if not isinstance(action_data, dict):
                 continue
+            # Sanitize quantity if model generated string or colon artifact
+            if "quantity" in action_data and action_data["quantity"] is not None:
+                q = str(action_data["quantity"]).replace(":", "").strip()
+                try:
+                    action_data["quantity"] = int(q)
+                except ValueError:
+                    action_data["quantity"] = 1
             try:
                 action = GameAction.model_validate(action_data)
                 actions.append(action)

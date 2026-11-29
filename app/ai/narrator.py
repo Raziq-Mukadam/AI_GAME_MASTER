@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import re
 import requests
 
 from app.ai.prompts import NARRATOR_SYSTEM_PROMPT
@@ -157,7 +158,7 @@ def narrate_result(
         ],
         "stream": False,
         "options": {
-            "num_predict": 256,
+            "num_predict": 512,
             "temperature": 0.5,
         },
     }
@@ -166,10 +167,17 @@ def narrate_result(
         response = requests.post(
             OLLAMA_URL,
             json=payload,
-            timeout=(2.0, 15.0),
+            timeout=(3.0, 60.0),
         )
         response.raise_for_status()
         content = response.json().get("message", {}).get("content", "").strip()
+        # Clean potential think tags from Qwen3 models if present
+        content = re.sub(r"<think>[\s\S]*?</think>", "", content).strip()
+        # If output accidentally begins with chain-of-thought analysis, clean it
+        if content.lower().startswith(("first,", "i need to", "my role is")):
+            paragraphs = content.split("\n\n")
+            if len(paragraphs) > 1:
+                content = paragraphs[-1].strip()
         if content:
             return content
         return fallback_narration
