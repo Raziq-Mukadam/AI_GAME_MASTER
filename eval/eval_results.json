@@ -1,0 +1,82 @@
+{
+  "evaluation_timestamp": "2026-11-29T12:02:55Z",
+  "model_evaluated": "qwen3:4b",
+  "mock_mode": true,
+  "elapsed_seconds": 0.658,
+  "total_sessions": 4,
+  "total_commands_evaluated": 47,
+  "metrics": {
+    "command_understanding_rate_pct": 100.0,
+    "rule_safety_rate_pct": 100.0,
+    "multi_action_interpretation_rate_pct": 100.0,
+    "action_execution_accuracy_pct": 100.0,
+    "rejected_action_handling_rate_pct": 100.0,
+    "narration_grounding_rate_pct": 100.0,
+    "overall_benchmark_score_pct": 100.0
+  },
+  "sessions_summary": [
+    {
+      "id": "session_victory_walkthrough",
+      "description": "Complete canon walkthrough from village to throne room and back with crown",
+      "steps_count": 26,
+      "final_room": "village",
+      "final_coins": 10,
+      "final_inventory": [
+        "old_map",
+        "torch",
+        "health_potion",
+        "rusty_key",
+        "herbal_salve",
+        "silver_key",
+        "ancient_tome",
+        "greater_healing_potion",
+        "sacred_amulet",
+        "mining_pick",
+        "glowing_gem",
+        "iron_shield",
+        "golden_crown"
+      ],
+      "game_won": true,
+      "game_over": false
+    },
+    {
+      "id": "session_rule_safety_and_rejections",
+      "description": "Tests deterministic engine rejecting illegal actions without mutating state",
+      "steps_count": 9,
+      "final_room": "village",
+      "final_coins": 20,
+      "final_inventory": [
+        "rusty_key"
+      ],
+      "game_won": false,
+      "game_over": false
+    },
+    {
+      "id": "session_multi_action_parsing",
+      "description": "Tests complex multi-action compound phrases and chaining",
+      "steps_count": 3,
+      "final_room": "shop",
+      "final_coins": 20,
+      "final_inventory": [
+        "old_map",
+        "torch"
+      ],
+      "game_won": false,
+      "game_over": false
+    },
+    {
+      "id": "session_ambiguity_and_clarification",
+      "description": "Tests inventory ambiguity handling when multiple owned items match user query",
+      "steps_count": 9,
+      "final_room": "underground_sanctuary",
+      "final_coins": 10,
+      "final_inventory": [
+        "health_potion",
+        "silver_key",
+        "greater_healing_potion"
+      ],
+      "game_won": false,
+      "game_over": false
+    }
+  ]
+}

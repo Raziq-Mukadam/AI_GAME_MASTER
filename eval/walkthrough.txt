@@ -1,0 +1,167 @@
+================================================================================
+THE LOST KINGDOM — COMPLETE VICTORY WALKTHROUGH
+================================================================================
+
+Objective: Recover the Golden Crown from the high Throne Room and return
+it safely to the Quiet Village.
+
+Starting State:
+  - Location: Quiet Village
+  - Health: 100 / 100 HP
+  - Coins: 20
+  - Inventory: []
+
+--------------------------------------------------------------------------------
+STEP-BY-STEP COMMAND SEQUENCE:
+--------------------------------------------------------------------------------
+
+Turn 1: Survey starting village
+Command: look around
+Outcome:
+  - Room: Quiet Village
+  - Exits: North (Dark Forest), East (Village Shop)
+  - Items on ground: Old Map, Torch
+
+Turn 2: Gather starting tools
+Command: take old map and take torch
+Outcome:
+  - Both Old Map and Torch added to inventory.
+
+Turn 3: Visit Village Shop
+Command: go east
+Outcome:
+  - Arrive at Village Shop.
+  - Exits: West (Quiet Village)
+  - Inhabitant: Barnaby the Shopkeeper
+
+Turn 4: Speak with the Merchant
+Command: talk to shopkeeper
+Outcome:
+  - Barnaby: "Welcome to my store, traveler! I carry restorative potions, salves, and gear..."
+
+Turn 5: Purchase supplies
+Command: buy health potion
+Outcome:
+  - Spent 10 coins (10 remaining). Health Potion added to inventory.
+
+Turn 6: Return to village hub
+Command: go west
+Outcome:
+  - Return to Quiet Village.
+
+Turn 7: Head into the Dark Forest
+Command: go north
+Outcome:
+  - Arrive at Dark Forest.
+  - Exits: South (Quiet Village), East (Abandoned Mine), West (Ancient Library), North (Locked Castle Gate)
+  - Items on ground: Rusty Key, Herbal Salve
+
+Turn 8: Recover the Rusty Key & Salve
+Command: take the rusty key and take herbal salve
+Outcome:
+  - Rusty Key and Herbal Salve acquired.
+
+Turn 9: Explore West toward the Ancient Library
+Command: go west
+Outcome:
+  - Arrive at Ancient Library.
+  - Exits: East (Dark Forest), North (Locked Sanctuary Door)
+  - Items on ground: Silver Key, Ancient Tome
+  - Inhabitant: Master Eldrin the Archivist
+
+Turn 10: Speak with Master Eldrin
+Command: talk to scholar
+Outcome:
+  - Master Eldrin: "Greetings, seeker. The legends speak of the Golden Crown..."
+
+Turn 11: Collect Library Relics
+Command: take silver key and take ancient tome
+Outcome:
+  - Silver Key and Ancient Tome added to inventory.
+
+Turn 12: Unlock Sanctuary Door & Enter
+Command: go north
+Outcome:
+  - Silver Key unlocks celestial runic door.
+  - Arrive at Underground Sanctuary.
+  - Inhabitant: Keeper Oakhaven
+  - Items: Greater Healing Potion, Sacred Amulet
+
+Turn 13: Greet Keeper Oakhaven
+Command: talk to hermit
+Outcome:
+  - Keeper Oakhaven gives sacred blessing.
+
+Turn 14: Collect Sanctuary Elixir & Talisman
+Command: take greater healing potion and take sacred amulet
+Outcome:
+  - Greater Healing Potion and Sacred Amulet added to inventory.
+
+Turn 15: Return up to the Library
+Command: go south
+Outcome:
+  - Return to Ancient Library.
+
+Turn 16: Return to Dark Forest
+Command: go east
+Outcome:
+  - Return to Dark Forest.
+
+Turn 17: Explore Abandoned Mine
+Command: go east
+Outcome:
+  - Arrive at Abandoned Mine.
+  - Items: Mining Pick, Glowing Gem.
+
+Turn 18: Collect Mining Treasures
+Command: take mining pick and take glowing gem
+Outcome:
+  - Mining Pick and Glowing Gem acquired.
+
+Turn 19: Return to Dark Forest
+Command: go west
+Outcome:
+  - Return to Dark Forest.
+
+Turn 20: Unlock Castle Gate with Rusty Key
+Command: go north
+Outcome:
+  - Rusty Key unlocks the heavy wrought-iron gate!
+  - Arrive at Castle Gate courtyard.
+  - Item: Iron Shield.
+  - Exits: South (Dark Forest), North (Throne Room).
+
+Turn 21: Equip the Royal Knight's Shield
+Command: take iron shield
+Outcome:
+  - Iron Shield added to inventory.
+
+Turn 22: Enter the Grand Throne Room
+Command: go north
+Outcome:
+  - Arrive at Throne Room.
+  - Sunlight pierces stained glass onto the gilded dais.
+  - Item on throne: Golden Crown!
+
+Turn 23: Claim the Golden Crown
+Command: take golden crown
+Outcome:
+  - Golden Crown acquired!
+  - Quest objective: Bring the crown back to the Quiet Village.
+
+Turn 24: Begin Journey Back (Pass Castle Gate)
+Command: go south
+Outcome:
+  - Arrive at Castle Gate.
+
+Turn 25: Pass through Dark Forest
+Command: go south
+Outcome:
+  - Arrive at Dark Forest.
+
+Turn 26: Return to Quiet Village (VICTORY!)
+Command: go south
+Outcome:
+  - Enter Quiet Village carrying the Golden Crown.
+  - GAME WON! Victory achieved in 26 turns!
+================================================================================

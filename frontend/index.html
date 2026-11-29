@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Lost Kingdom — AI Game Master</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="stars-bg"></div>
+
+  <!-- Victory Overlay Modal -->
+  <div id="victory-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card victory-card">
+      <div class="modal-icon">👑</div>
+      <h2>Victory in the Realm!</h2>
+      <p id="victory-message">You have recovered the sacred Golden Crown and returned safely to the Quiet Village! Peace and prosperity return to the Lost Kingdom.</p>
+      <div class="modal-stats">
+        <div class="modal-stat"><span class="label">Total Turns</span><strong id="modal-victory-turns">0</strong></div>
+        <div class="modal-stat"><span class="label">Final Health</span><strong id="modal-victory-health">100</strong></div>
+        <div class="modal-stat"><span class="label">Coins Retained</span><strong id="modal-victory-coins">0</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-new-game-btn" class="primary-btn">Embark on a New Adventure</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay Modal -->
+  <div id="gameover-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card gameover-card">
+      <div class="modal-icon">💀</div>
+      <h2>Thy Quest Has Ended</h2>
+      <p>Your life force has been depleted in the treacherous wilds of the Lost Kingdom.</p>
+      <div class="modal-actions">
+        <button id="modal-gameover-restart-btn" class="primary-btn">Awaken Anew (Restart)</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="app">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="header-brand">
+        <span class="eyebrow">DETERMINISTIC FANTASY ENGINE &middot; LOCAL AI</span>
+        <h1 class="brand-title">The Lost Kingdom</h1>
+        <p class="subtitle">Natural language commands, deterministic rules, immersive storytelling.</p>
+      </div>
+      <div class="header-controls">
+        <div id="session-badge" class="session-badge hidden" title="Persistent SQLite Session">
+          <span class="session-dot"></span>
+          <span id="session-indicator">Session Active</span>
+        </div>
+        <button id="new-game" class="btn secondary-btn">New Game</button>
+      </div>
+    </header>
+
+    <!-- Character Status Bar -->
+    <section class="status-grid">
+      <div class="stat-card" id="card-location">
+        <div class="stat-icon">🗺️</div>
+        <div class="stat-meta">
+          <span class="stat-label">Location</span>
+          <strong id="location" class="stat-val">Not started</strong>
+        </div>
+      </div>
+
+      <div class="stat-card" id="card-health">
+        <div class="stat-icon">❤️</div>
+        <div class="stat-meta">
+          <div class="health-header">
+            <span class="stat-label">Health</span>
+            <span id="health-ratio" class="health-ratio">100 / 100</span>
+          </div>
+          <div class="progress-bar-container">
+            <div id="health-bar" class="progress-bar-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card" id="card-coins">
+        <div class="stat-icon">🪙</div>
+        <div class="stat-meta">
+          <span class="stat-label">Pouch</span>
+          <strong id="coins" class="stat-val">20 Coins</strong>
+        </div>
+      </div>
+
+      <div class="stat-card" id="card-turn">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-meta">
+          <span class="stat-label">Journey</span>
+          <strong id="turn" class="stat-val">Turn 0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Game Workspace -->
+    <section class="workspace-layout">
+      <!-- Story and Command Console -->
+      <section class="main-panel">
+        <div class="panel-heading">
+          <div class="room-indicator-box">
+            <span class="room-tag">CHRONICLE</span>
+            <span id="room-name-header" class="room-heading">The Adventure Awaits</span>
+          </div>
+          <div class="status-tags">
+            <span id="game-status" class="status-pill status-ready">Ready</span>
+          </div>
+        </div>
+
+        <div id="story" class="story-log" aria-live="polite">
+          <div class="story-welcome">
+            <h3>Welcome to The Lost Kingdom</h3>
+            <p>Speak in plain English to explore the realm, uncover relics, unlock barred passages, and recover the fabled Golden Crown.</p>
+            <p class="hint-text">Click <strong>New Game</strong> to begin, or type a command below.</p>
+          </div>
+        </div>
+
+        <!-- AI Thinking / Waiting Indicator -->
+        <div id="ai-loading" class="ai-loading hidden">
+          <span class="pulse-sparkle">✨</span>
+          <span id="loading-msg">The AI Game Master is resolving your actions...</span>
+        </div>
+
+        <!-- Command Form -->
+        <form id="command-form" class="command-form">
+          <div class="input-wrapper">
+            <span class="prompt-symbol">&gt;</span>
+            <input
+              id="command"
+              type="text"
+              placeholder="What do you wish to do? (e.g. look around, go north, take key)"
+              maxlength="1000"
+              autocomplete="off"
+              required
+            >
+          </div>
+          <button id="send-command" type="submit" class="btn primary-btn">
+            <span>Execute</span>
+            <span class="btn-glow"></span>
+          </button>
+        </form>
+
+        <!-- Contextual Quick Action Chips -->
+        <div class="quick-actions">
+          <span class="quick-label">Suggestions:</span>
+          <button type="button" class="chip" data-command="look around">Look</button>
+          <button type="button" class="chip" data-command="check inventory">Inventory</button>
+          <button type="button" class="chip" data-command="check status">Status</button>
+          <button type="button" class="chip" data-command="talk">Talk</button>
+          <button type="button" class="chip" data-command="go north">North</button>
+          <button type="button" class="chip" data-command="go south">South</button>
+          <button type="button" class="chip" data-command="go east">East</button>
+          <button type="button" class="chip" data-command="go west">West</button>
+        </div>
+      </section>
+
+      <!-- Sidebar: Surroundings, Items & History -->
+      <aside class="side-panel">
+        <!-- Room Surroundings & Exits -->
+        <section class="card surroundings-card">
+          <h2 class="card-title">Surroundings</h2>
+          <div class="surroundings-body">
+            <div class="surroundings-field">
+              <span class="field-label">Exits</span>
+              <div id="room-exits" class="exit-chips">
+                <span class="empty-badge">None visible</span>
+              </div>
+            </div>
+            <div class="surroundings-field">
+              <span class="field-label">Ground Items</span>
+              <div id="room-items" class="ground-items">
+                <span class="empty-badge">None</span>
+              </div>
+            </div>
+            <div class="surroundings-field" id="npc-section">
+              <span class="field-label">Inhabitant</span>
+              <div id="room-npc" class="npc-badge">
+                <span class="empty-badge">None</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inventory Card -->
+        <section class="card inventory-card">
+          <div class="card-header-flex">
+            <h2 class="card-title">Inventory</h2>
+            <span id="inventory-count" class="card-count-badge">0 items</span>
+          </div>
+          <ul id="inventory" class="inventory-list">
+            <li class="empty-state">No items carried</li>
+          </ul>
+        </section>
+
+        <!-- Recent Actions Card -->
+        <section class="card history-card">
+          <h2 class="card-title">Recent Actions</h2>
+          <ul id="history" class="history-list">
+            <li class="empty-state">No actions taken</li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <!-- Developer Debug Panel -->
+    <details class="debug-panel" id="debug-section">
+      <summary class="debug-summary">
+        <span class="debug-icon">🛠️</span>
+        <span>Developer Debug Panel &middot; Parser &amp; Engine Trace</span>
+      </summary>
+      <div class="debug-content">
+        <div class="debug-grid">
+          <div class="debug-col">
+            <h4>Last Command</h4>
+            <div id="debug-last-cmd" class="debug-text">&mdash;</div>
+            <h4 class="mt-8">Parsed Structured Actions</h4>
+            <pre id="debug-actions">[]</pre>
+          </div>
+          <div class="debug-col">
+            <h4>Action Execution Status</h4>
+            <div id="debug-results-status" class="debug-status-list">No actions executed yet.</div>
+            <h4 class="mt-8">Current Engine State</h4>
+            <pre id="debug-state">{}</pre>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <footer class="footer">
+      <p>Deterministic Engine: Strict Rule Validation &middot; Local AI: Parser &amp; Grounded Storyteller</p>
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
