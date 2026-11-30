@@ -150,7 +150,7 @@ Open your browser at **[http://localhost:8000](http://localhost:8000)**.
 
 ## 7. How to Test
 
-Run the complete 46-test suite verifying movement, locked doors, inventory, health caps, shop transactions, NPC dialogues, multi-action commands, ambiguity resolution, narrator grounding, room descriptions variety, room artworks validity, and API endpoints:
+Run the complete 53-test suite verifying movement, locked doors, inventory, health caps, shop transactions, NPC dialogues, multi-action commands, ambiguity resolution, narrator grounding, room descriptions variety, room artworks validity, and API endpoints:
 
 ### Using Makefile:
 ```bash
@@ -227,3 +227,6 @@ The measured results will be printed to stdout and saved directly to `eval/eval_
 | Parsed Actions: [{"action": "look"}]  | Engine Status: [1] ACCEPTED: Description returned|
 +-----------------------------------------------------------------------------------------+
 ```
+
+## 11. Demo Video
+Video Link -> https://drive.google.com/file/d/1J6eheftY90-ZDYLULpgHNYxYEfnATubu/view?usp=sharing
